@@ -1,25 +1,17 @@
 # SciVis Studio
 
-以原始 [Anatomy](https://github.com/wheresryan22/anatomy) 產生可編輯科學插圖。以下都是原理示意，沒有模擬或實測數據。
+**用手機告訴 Codex 你想畫什麼，收到圖後再指定要改的地方。** 目前透過 Codex 對話操作，GitHub 用來看圖和下載檔案。
 
-## 電漿蝕刻 v2 · 獨立插圖
-![Plasma v2](plasma-v2/figure.png)
-[透明底素材](plasma-v2/art.png) · [分層 SVG](plasma-v2/figure.svg) · [原始碼與驗證](plasma-v2/)
+[看大圖](plasma-v2/figure.png)　·　[下載透明 PNG](plasma-v2/art.png)　·　[下載可編輯 SVG](plasma-v2/figure.svg)
 
-## 電漿蝕刻
-![Plasma](plasma/figure.png)
-[SVG](plasma/figure.svg) · [PowerPoint](plasma/figure.pptx) · [科學依據](plasma/knowledge.md)
+![電漿蝕刻原理示意圖](plasma-v2/figure.png)
 
-## KV Cache
-![Engineering](kv/figure.png)
-[工程版](kv/) · [主管版](executive/) · [假設](kv/knowledge.md)
+## 第一次試用，複製這句給 Codex
 
-## 重建與編輯
+> 請用 olaliga/scivis-studio 的 feat/bootstrap 分支，把上面這張電漿蝕刻圖（plasma-v2）的青綠色遮罩改成紫色。其他地方保持原樣，給我看修改前後的圖片，先不要上傳。
 
-Linux、Git、Node 24、npm、Python 3.12、/usr/bin/chromium。在專案根目錄執行 bash setup.sh 取得固定版本與執行官方範例，再用 bash test.sh 重建全部。單圖可用 node render.mjs plasma --audit。驗證紀錄見 PROGRESS.md。
+**怎麼知道成功？** 只有溝槽兩側的頂層變紫色。藍色離子、箭頭和文字都留在原位。
 
-每個資料夾的 scene.json 儲存配色、註解及實體陣列。每列依序為 ID、材質鍵、x、y、z、寬、深、高，均用示意座標。改 palette.mask 可同步調整遮罩與圖例。粒子位置、箭頭與排版在 render.mjs 和 cache.mjs。cache-scene.py 從共同模型重建兩份 KV 場景，會覆寫手動修改。
+[更多範例與 PowerPoint 下載](GUIDE.md#下載與手動編輯)　·　[操作手冊](GUIDE.md)　·　[電腦安裝與測試](GUIDE.md#電腦安裝與測試)
 
-SVG 可修改 Solids 與 Annotations 圖層中的群組、文字、顏色與箭頭。PowerPoint 的文字、圓點、線條與箭頭為原生物件，立體幾何合成單一透明 PNG。figure.png 是 3200 × 1800 點陣圖。下載 preview.html 可離線開啟，窄螢幕另列文字說明。直接編輯輸出不會同步回場景，重建前請另存。
-
-此庫公開，請只提交可公開分享的內容。
+本專案公開，請勿提供公司機密。

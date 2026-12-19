@@ -14,3 +14,7 @@
 
 ## Git workflow
 - Recorded the phase workflow on the existing PR #2 branch. Both PRs were open at verification. Review #2 into feat/bootstrap first, then continue the MVP on #1 until the owner approves main.
+
+## First use
+- PR #2 landed in feat/bootstrap. Keep working on PR #1. README provides a phone-first trial and GUIDE.md covers downloads, interactive preview, editing, setup and testing.
+- Clean archive setup.sh and test.sh passed. Reviewed images and tested the purple mask in a separate copy. Normalizing the three mask colours reproduced the original SVG exactly. No changes to the committed artwork. iPhone Safari and desktop editors still need manual review.
