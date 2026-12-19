@@ -1,0 +1,5 @@
+127.0.0.1 - - [19/Dec/2026 11:52:18] "GET /preview.html HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:52:19] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 11:52:19] "GET /favicon.ico HTTP/1.1" 404 -
+line ends: 0 of 0 ends on 0 lines float
+console: clean

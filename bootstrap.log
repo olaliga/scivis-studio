@@ -1,0 +1,27 @@
+1482e8469b0a9e0d8cc18ea2740a01423d29ae80
+git version 2.56.1
+v24.22.3
+Python 3.12.14
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+wrote dial-indicator-light.html
+-rw------- 1 agent agent 136489 Dec 19 11:45 examples/dial-indicator/dial-indicator-light.html
+file:///tmp/anatomy/scripts/chrome-port.mjs:17
+      const exited = (code, signal) => error(new Error(`Chrome exited before startup: ${code ?? signal}`));
+                                             ^
+
+Error: Chrome exited before startup: SIGTRAP
+    at ChildProcess.exited (file:///tmp/anatomy/scripts/chrome-port.mjs:17:46)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+
+Node.js v24.22.3
+Error: Navigation failed: net::ERR_BLOCKED_BY_ADMINISTRATOR
+    at main (file:///tmp/anatomy/scripts/drive.mjs:203:45)
+    at async file:///tmp/anatomy/scripts/drive.mjs:13:3
+line ends: 0 of 0 ends on 0 lines float
+console: clean
+127.0.0.1 - - [19/Dec/2026 11:46:41] "GET /dial-indicator-light.html HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:46:42] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 11:46:42] "GET /favicon.ico HTTP/1.1" 404 -
+line ends: 0 of 367 ends on 23 lines float
+console: clean

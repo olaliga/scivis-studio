@@ -1,0 +1,6 @@
+/anatomy
+node_modules/
+.env*
+*.pem
+*.key
+run.log

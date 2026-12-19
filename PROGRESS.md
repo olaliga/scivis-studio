@@ -1,0 +1,8 @@
+# Bootstrap and benchmarks
+- Passed · Git clone with Cloud network permission, original light dial build, upstream lines check (0 floating of 367 endpoints). See bootstrap.log. Sandbox Chrome failed SIGTRAP, file URLs blocked. A busy port produced an empty result. Only the final loopback HTTP 200 run counts.
+- Passed · three conceptual renders, source review in plasma/knowledge.md and kv/knowledge.md, static geometry audit (5, 14, 14 solids), visual PNG review and Chromium 390px width check. Initial substrate support error corrected by anchoring z=0. Repositioned labels and paths after visual review.
+- Passed · SVG XML and sibling isolation on text, arrow transform, dot fill and layer transform. Inspected zipped PowerPoint XML and PNG dimensions. See each check.log and validation.json.
+- Passed · example KV row counts, IDs and shape constraints in cache.mjs. No inference benchmark.
+- Limited · upstream lines tool targets kit line markup. Custom arrows require visual review. Geometry audit excludes symbolic overlays. No automatic guarantee against all label collisions.
+- Not Tested · physical iPhone, Safari, Inkscape, PowerPoint UI and independent domain review. These are next.
+- GitHub creation API blocked by 403. Owner supplied public repository. Baseline README pushed. Submit changes via feat/bootstrap and leave unmerged.

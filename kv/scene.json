@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "0.1.0",
+  "sceneId": "kv",
+  "dataClassification": "conceptual",
+  "audience": "engineering",
+  "title": "KV cache during generation",
+  "tag": "02     /     CAUSAL SELF-ATTENTION",
+  "palette": {
+    "silicon": "9CB4CD",
+    "mask": "283D61",
+    "ion": "355DD9",
+    "neutral": "008574",
+    "product": "C95720"
+  },
+  "objects": [
+    [
+      "0-K0",
+      "ion",
+      0,
+      0,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "0-K1",
+      "ion",
+      81,
+      0,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "0-K2",
+      "ion",
+      162,
+      0,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "0-V0",
+      "neutral",
+      0,
+      93,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "0-V1",
+      "neutral",
+      81,
+      93,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "0-V2",
+      "neutral",
+      162,
+      93,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "1-K0",
+      "ion",
+      350,
+      -163,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "1-K1",
+      "ion",
+      431,
+      -163,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "1-K2",
+      "ion",
+      512,
+      -163,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "1-K3",
+      "product",
+      593,
+      -163,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "1-V0",
+      "neutral",
+      350,
+      -70,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "1-V1",
+      "neutral",
+      431,
+      -70,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "1-V2",
+      "neutral",
+      512,
+      -70,
+      0,
+      73,
+      83,
+      41
+    ],
+    [
+      "1-V3",
+      "product",
+      593,
+      -70,
+      0,
+      73,
+      83,
+      41
+    ]
+  ],
+  "notes": [
+    [
+      "ion",
+      "Prefill",
+      "Compute prompt K and V in parallel.",
+      "Use causal attention at each layer."
+    ],
+    [
+      "neutral",
+      "First prediction",
+      "The final prompt position supplies",
+      "logits for sampling token 4."
+    ],
+    [
+      "product",
+      "Decode",
+      "Project token 4 into Q, K and V.",
+      "Append its K and V to the cache."
+    ],
+    [
+      "mask",
+      "Reuse",
+      "The new query attends to all four",
+      "keys and combines their values."
+    ]
+  ],
+  "shape": [
+    1,
+    8,
+    3,
+    64
+  ],
+  "camera": {
+    "origin": [
+      157,
+      400
+    ],
+    "scale": 0.94,
+    "azimuth": 65,
+    "elevation": 30
+  }
+}
