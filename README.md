@@ -2,6 +2,10 @@
 
 以原始 [Anatomy](https://github.com/wheresryan22/anatomy) 產生可編輯科學插圖。以下都是原理示意，沒有模擬或實測數據。
 
+## 電漿蝕刻 v2 · 獨立插圖
+![Plasma v2](plasma-v2/figure.png)
+[透明底素材](plasma-v2/art.png) · [分層 SVG](plasma-v2/figure.svg) · [原始碼與驗證](plasma-v2/)
+
 ## 電漿蝕刻
 ![Plasma](plasma/figure.png)
 [SVG](plasma/figure.svg) · [PowerPoint](plasma/figure.pptx) · [科學依據](plasma/knowledge.md)
