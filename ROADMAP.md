@@ -1,4 +1,29 @@
-# Roadmap
-1. Review with an engineer, iPhone Safari, Inkscape and desktop PowerPoint. Test grouping and edit round trips.
-2. Versioned schema, ID-based patches, geometry and label collision tests. Add CNN convolution and surface adsorption.
-3. Reusable components, manual editor experiments, then optional ViennaPS and RDKit with documented inputs and provenance. Extend audience modes and benchmark workflows.
+# SciVis Studio · 產品開發與平行研究
+
+[產品願景](docs/product/PRODUCT_VISION.md) · [PRD 與驗收](docs/product/PRD.md) · [工程盤點](docs/engineering/ARCHITECTURE.md) · [工作清單](BACKLOG.md) · [執行紀錄](PROGRESS.md)
+
+**當前階段：從固定範例走向工具箱。** 最近的使用者試驗是請工程師以自己的題目建立第一個圖稿專案，產出 SVG 與 PNG，再只修改一個物件。可先試[草稿產生器與離線圖庫](GUIDE.md#探索開發中的工具)。陌生主題的端到端流程尚待實測。
+
+## 兩條工作路徑
+
+**產品開發**在 feat/bootstrap 與 PR #1 上持續交付可用功能，維持舊範例可重建。**技術研究**與開發同步，先固定假設、來源、比較對象、預算和失敗條件。各線可分開驗證，以同一份[四領域題目](benchmarks/cases.json)整合。並行指多條研究都可前進，不要求同時啟動多個付費模型或建立常駐服務。
+
+| 工作線 | 產品交付與現況 | 研究問題與下一個可執行任務 | 進入產品的證據 |
+|---|---|---|---|
+| A Agent Intelligence | 草稿產生器與 [Skill 初稿](.agents/skills/scivis-studio/SKILL.md) | [PaperBanana 研究](docs/research/PAPERBANANA.md)後，SCV-016 將技術關係轉成構圖清單，與無規劃初稿比較 | 兩個未預製題目能完成、修補有上限、必要關係無遺漏 |
+| B Visual Intelligence | 純向量流程可重建，[首次生成與合成紀錄](docs/research/PILOT.md) | SCV-015 建立可溯源的構圖參考，為 C 組審圖做準備 | 同題審圖較易理解，無新增科學錯誤、不可編輯範圍可見 |
+| C Scientific Intelligence | 兩個既有主題，另兩題有算例 | SCV-011 用精確 SVG 做 CNN 第一格，SCV-012 用抽象位點驗證 θ。研究實際模型時先核對適用性 | 數值與幾何測試含故意錯誤，來源與人工複核均保留 |
+| D Editing & Reusability | 兩種場景格式和不同輸出邊界 | **SCV-003，預設下一項**。先為兩種格式建立唯讀轉接與最小 schema | 穩定 ID、無損重建，關聯修改與個別修改可分辨 |
+| E Product Experience | GitHub 說明、[離線圖庫](gallery/)、草稿入口 | SCV-013 先觀察第一次上手，後續測新題交付及真機編輯 | 從開啟說明到第一份有效草稿 ≤5 分鐘，另計到最終驗收時間 |
+
+## 整合順序與放行點
+
+1. **工具箱基礎**　落實規格、盤點、草稿、測試基準。SCV-003 與參考庫、科學算例和上手研究可並行。不同研究線不要直接改寫彼此的輸入。
+2. **第一次端到端交付**　SCV-003 → 006、007 → 004、008、009。先以一個新題串接技能、繪圖與局部修改。CLI、元件與 Skill 的原型可提早試驗，通過整合才完成。
+3. **v0.1.0 Scientific Illustration Agent Toolkit**　四個領域代表圖、額外兩個陌生題目、下載與重建、人工驗收。以 [PRD](docs/product/PRD.md) 的科學、視覺、編輯三個門檻決定是否發布。不以單一加權分數替代。
+4. **v0.2 元件庫與 Gallery**　從實際場景抽取可跨專案使用的參數與元件，加入搜尋、篩選及版本。素材權利未明時不進公開庫。
+5. **v0.3 輕量編輯**　根據 Inkscape 與 PowerPoint 痛點選 SVG、Konva 或 Fabric，驗證觸控選取、局部屬性修改、Undo 與重新匯出。
+6. **v0.4 科學工具**　按需求選 ViennaPS 官方低解析度案例、RDKit 結構或 PyTorch 運算。保留版本、單位、邊界條件與限制。Cantera 僅使用有來源的機制。
+7. **v0.5 延伸工作流程**　論文與草圖、海報與互動說明、MCP、競品基準。先確認素材權限、使用成本和需求，再承諾支援。
+
+版本為順序建議，沒有固定日期。研究結果只有在能重跑、可說明代價、符合可編輯性、權利與成本條件並經產品負責人接受後才改變預設行為。

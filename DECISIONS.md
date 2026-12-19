@@ -4,3 +4,11 @@
 - Keep a small scene format pending adapter work. Chromium renders PNG. PptxGenJS (MIT) draws annotations over the rendered solids. Native 3D face conversion remains open.
 - Plasma v2 separates a reusable transparent asset from the annotated white figure. Materials use Anatomy geometry with custom SVG shading. Fixed screen-space leaders require visual review. Keep v1 as the slide benchmark.
 - Use one branch and PR per phase to simplify mobile review. Separate commits preserve individual revisions. Keep feat/bootstrap as the MVP branch after PR #2 lands there.
+
+## Toolkit kickoff
+
+- SCV-001 · Maintain the backlog in Git next to the PRD. One source of task status works without additional GitHub Project permissions. Workstreams are responsibilities, not persistent services or separate branches.
+- SCV-002/003 · Keep both existing scene formats until adapters can round-trip representative cases. A planning draft deliberately has no invented geometry, empty renderer or passing checks.
+- SCV-014/019 · Study the paper and public sources independently. Keep image generation optional, numeric content deterministic and third-party rights subject to review. See docs/research/PAPERBANANA.md.
+- SCV-020 · Keep SVG as default. The shadow-only feasibility probe preserved non-shadow nodes but increased size about fourfold. See docs/research/PILOT.md.
+- SCV-010 · Build the offline gallery from existing repository assets. No hosted site or server. Avoid committing duplicate binary payloads. Reference links need a network connection.

@@ -21,3 +21,13 @@
 
 ## Public introduction
 - README now introduces the examples, download formats, reproduction steps and licensing scope. GUIDE.md supports visitors without upstream write access. All 51 local link and image references checked. bash test.sh passed in a temporary copy and rendered examples were reviewed.
+
+## Scientific Illustration Agent Toolkit · 啟動紀錄
+
+- **下一項 SCV-003**　以 plasma-v2 與 kv 為兩種場景格式建立唯讀 adapter。先保留原始資料，再檢查唯一 ID、物件關係與單位。平行可啟動 SCV-015、011、012。詳見 [Roadmap](ROADMAP.md) 與 [Backlog](BACKLOG.md)。
+- SCV-001、002　已建立產品願景、PRD、工程盤點、五條工作線與版本控制的任務清單。現有 MVP 使用 feat/bootstrap 和 PR #1。
+- SCV-004、005、010　建立本庫 Skill 初稿、隔離的圖稿規劃工具、離線圖庫。草稿工具能建立新題目，尚不自動繪製。圖庫包含兩個已有圖像的主題及兩份研究需求。
+- SCV-008、022　既有兩個主題與另兩個紙上算例的[檢查範圍](benchmarks/README.md)已記錄。未將算例視為完整插圖。
+- SCV-014、020　[研究上游與授權](docs/research/PAPERBANANA.md)，記錄[一張生成式草稿及陰影替換](docs/research/PILOT.md)。純點陣稿未通過獨立物件編輯要求，沒有發布該圖或部署網站。
+- Passed　隔離副本沿用已安裝的固定 Anatomy 與 Node 相依套件執行 bash test.sh，舊四組輸出、七個 Python 測試、390/1280 px 圖庫、下載內容比對通過。已檢視圖稿及圖庫截圖。獨立執行 node research/hybrid.mjs，六個落點中心均位於可見底部。
+- Not Tested　新使用者五分鐘指標、全新 Session 自動發現 Skill、兩題端到端生成、實機 iPhone、桌面編輯軟體和領域專家驗收。尚無完整 A/B/C/D 比較。

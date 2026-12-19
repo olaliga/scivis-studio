@@ -29,6 +29,8 @@ PowerPoint 裡的文字、箭頭與圓點可以分別編輯，立體結構則是
 
 ## 我想自己產圖
 
+**想用自己的題目？** [試用圖稿草稿工具與離線圖庫](GUIDE.md#探索開發中的工具)。只需 Python 就能建立一份新需求及驗收清單。新題目仍需 Agent 或開發者撰寫場景與繪圖程式。
+
 目前的開發版提供命令列工具。以電漿蝕刻為例，[scene.json](plasma-v2/scene.json) 定義材料配色、幾何與相機，[render.mjs](plasma-v2/render.mjs) 使用 [Anatomy](https://github.com/wheresryan22/anatomy) 建立立體剖面，再加入粒子與標註。
 
 在備有 Git、Node.js 24、npm、Python 3.12（指令為 `python`）和 `/usr/bin/chromium` 的 Linux 環境執行以下指令。
@@ -49,4 +51,4 @@ bash setup.sh && bash test.sh
 - 自動測試涵蓋幾何、檔案結構與瀏覽器顯示。實驗數據、特定製程條件及領域適用性需另行確認。
 - [Anatomy 的 MIT 授權](ANATOMY-LICENSE)涵蓋上游工具。本專案尚未另訂程式碼與圖稿的授權條款。如需轉載、散布或商用，請先向維護者確認。
 
-[操作手冊](GUIDE.md) · [開發進度](PROGRESS.md) · [開發路線圖](ROADMAP.md) · [回報問題](https://github.com/olaliga/scivis-studio/issues)
+[操作手冊](GUIDE.md) · [開發進度](PROGRESS.md) · [產品願景](docs/product/PRODUCT_VISION.md) · [開發路線圖](ROADMAP.md) · [工作清單](BACKLOG.md) · [回報問題](https://github.com/olaliga/scivis-studio/issues)

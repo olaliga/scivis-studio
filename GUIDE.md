@@ -83,3 +83,40 @@ bash test.sh && echo "全部自動測試通過"
 - 自動測試涵蓋靜態幾何、SVG 結構、PNG 尺寸、部分 PPTX 結構和 Chromium 手機寬度。科學內容、標註位置及實際軟體編輯仍需人工確認。
 
 [蝕刻原理與來源](plasma/knowledge.md) · [KV Cache 假設](kv/knowledge.md) · [v2 驗證報告](plasma-v2/validation.json) · [開發進度](PROGRESS.md) · [路線圖](ROADMAP.md)
+
+## 探索開發中的工具
+
+以下指令在 feat/bootstrap 專案根目錄執行，只用 Python 3.12 標準庫即可建立草稿或組裝圖庫。兩者不會呼叫模型、推送 Git 或部署網站。輸出放在 Git 忽略的 drafts/，請另行備份需要保留的內容。
+
+### 在手機交代一個新題目
+
+將這段話交給已取得專案的程式助理。可自由替換主題、受眾與要說明的重點。
+
+> 請讀取 .agents/skills/scivis-studio/SKILL.md。幫我為工程師畫一張說明殘差連接的圖。標示兩條路徑及可以相加的形狀條件。先建草稿並查證，再製作可編輯 SVG、PNG、原始場景和檢查紀錄。只在本機工作，不付費、不推送。
+
+[Skill 初稿](.agents/skills/scivis-studio/SKILL.md) 提供本庫工作流程。不同客戶端是否能自動發現 Skill 仍待實測，直接指定檔案即可請 Agent 閱讀。不使用 Agent 時也能用下列指令啟動同一份規劃。
+
+```bash
+python scripts/new_figure.py residual-01 --brief "說明殘差連接的兩條路徑與相加條件" --audience engineering
+```
+
+開啟 `drafts/residual-01/brief.md`。目錄另有待查證的 knowledge.md、構圖計畫 plan.md 和所有檢查均為 Not Tested 的 validation.json。這一步不產生圖片。接著補足來源、物件與圖層，讓 Agent 或開發者建立該題的 scene.json 與 renderer，再依實際程式執行驗證。相同目錄會拒絕覆寫，重試請選新的名稱。
+
+自由主題可選 engineering、executive 或 poster。重現研究題目時改用下列其中一個指令，固定工程受眾以便比較。
+
+```bash
+python scripts/new_figure.py run-01 --case etching
+python scripts/new_figure.py run-02 --case kv-cache
+python scripts/new_figure.py run-03 --case convolution
+python scripts/new_figure.py run-04 --case adsorption
+```
+
+### 離線圖庫
+
+```bash
+python gallery/build.py
+```
+
+在桌面瀏覽器開啟 `drafts/scivis-gallery.html`。可切換電漿蝕刻與 KV Cache 的五種圖稿，從同一份檔案下載 SVG、PNG 和可用的 PPTX。CNN 與表面吸附標示為草案，可複製需求但還沒有成品。瀏覽與下載內嵌檔案不需要網路，點開外部來源或 GitHub 紀錄需要連線。瀏覽器若不允許寫入剪貼簿，請手動複製所選文字。
+
+原始的 [gallery/index.html](gallery/index.html) 是組裝用模板。更新圖稿後請再次執行 build.py。完成完整安裝後，`bash test.sh` 會重建既有圖稿、驗證草稿路徑與科學算例、重新組裝並測試圖庫。執行 `node research/hybrid.mjs` 可另測陰影圖層替換，詳見[首次試驗](docs/research/PILOT.md)。
