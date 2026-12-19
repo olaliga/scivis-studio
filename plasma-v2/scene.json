@@ -1,0 +1,8 @@
+{
+  "sceneId": "plasma-v2", "classification": "conceptual", "units": "drawing units",
+  "camera": {"origin":[377,590], "scale":1.225, "azimuth":60, "elevation":30},
+  "section": {"width":645,"depth":310,"floor":100,"relief":62,"mask":26,"opening":[190,475]},
+  "ions": [[215,273,185],[234,205,111],[274,188,220],[312,162,100],[333,102,168],[351,44,86]],
+  "palette": {"silicon":["#e0eaf4","#819cb7","#405978"],"mask":["#75d6d0","#279caa","#096279"],"argon":["#c2dbff","#4477f2","#2338ac"],"chlorine":["#fff4bc","#ffa138","#bf461f"],"product":["#e7defe","#906acf","#533291"]},
+  "source":"../plasma/knowledge.md"
+}

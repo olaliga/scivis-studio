@@ -6,3 +6,11 @@
 - Limited · upstream lines tool targets kit line markup. Custom arrows require visual review. Geometry audit excludes symbolic overlays. No automatic guarantee against all label collisions.
 - Not Tested · physical iPhone, Safari, Inkscape, PowerPoint UI and independent domain review. These are next.
 - GitHub creation API blocked by 403. Owner supplied public repository. Baseline README pushed. Submit changes via feat/bootstrap and leave unmerged.
+
+## Plasma v2
+- Built independent white and transparent SVG/PNG assets plus offline HTML. Run bash test.sh after setup. Existing v1 regression suite passed in an isolated copy. V2 renderer and verify.py passed separately.
+- Fixed occluded ion endpoints by widening the opening. An inset shifted out of bounds during caption edits. Restored it and added a boundary regression check. Reviewed final rendered images.
+- Passed static Anatomy audit for five solids, SVG IDs/layers and dimensions, RGBA format, Chromium 390px toggle. Not tested on iPhone, Inkscape or by a process expert. No v2 slide export. Next review particle paths and scientific interpretation before using as a benchmark.
+
+## Git workflow
+- Recorded the phase workflow on the existing PR #2 branch. Both PRs were open at verification. Review #2 into feat/bootstrap first, then continue the MVP on #1 until the owner approves main.

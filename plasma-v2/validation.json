@@ -1,0 +1,34 @@
+{
+  "figure": {
+    "size": [
+      3000,
+      2260
+    ],
+    "layers": [
+      "Shadow",
+      "Materials",
+      "Adsorbates",
+      "Flux",
+      "Detail",
+      "Labels"
+    ],
+    "uniqueIDs": 78
+  },
+  "art": {
+    "size": [
+      2500,
+      2200
+    ],
+    "layers": [
+      "Shadow",
+      "Materials",
+      "Adsorbates",
+      "Flux"
+    ],
+    "uniqueIDs": 76
+  },
+  "geometry": "Passed for 5 static solids",
+  "chromium": "Passed at 390px",
+  "iPhone": "Not Tested",
+  "expertReview": "Not Tested"
+}
