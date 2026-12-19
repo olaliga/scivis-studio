@@ -18,13 +18,13 @@
 - 再點 **顯示標註**，圖解應完整復原。切換只改變畫面，不會修改原檔。
 - iPhone「檔案」預覽可能不執行 JavaScript。若看不到按鈕，先用上方兩張 PNG 對照。實機 Safari 尚未驗證。
 
-## 用手機請 Codex 改圖
+## 用 Codex 改圖
 
-在已連結此儲存庫的 Codex 對話貼上這段，就能先看效果。第一次試用不需要操作 Git。
+在 Codex 開啟包含本專案的工作區，確認可讀取 feat/bootstrap 分支，再貼上以下需求。只要查看結果，不需要原始儲存庫的寫入權限。
 
 > 請以 olaliga/scivis-studio 的 feat/bootstrap 為基準，在暫存副本把 plasma-v2/scene.json 的 palette.mask 改成 ["#e5dcff","#a690ea","#574297"]。只改遮罩配色，保留粒子、文字和構圖。重建 v2 並驗證，給我修改前後的 PNG 和新版 SVG。先不要推送到 GitHub。
 
-確認只有兩側遮罩變紫後，想保留這次修改再說「請把這次修改、重建結果與驗證紀錄提交到 feat/bootstrap，沿用 PR #1」。這是公開儲存庫，請勿提供公司機密、未公開配方或金鑰。
+確認只有兩側遮罩變紫後，下載修改後的檔案。若想保存可重建的版本，請一併保存修改後的 scene.json 到自己的工作區。請勿在公開儲存庫提交公司機密、未公開配方或金鑰。
 
 ## 下載與手動編輯
 
@@ -61,7 +61,7 @@ bash setup.sh
 
 ### 只改一張圖
 
-在專案根目錄用文字編輯器打開 [plasma-v2/scene.json](plasma-v2/scene.json)，將 palette.mask 的三個顏色換成上面的紫色色碼，儲存後執行以下指令。
+在專案根目錄用文字編輯器打開 [plasma-v2/scene.json](plasma-v2/scene.json)，將 palette.mask 的值改成 `["#e5dcff","#a690ea","#574297"]`，儲存後執行以下指令。
 
 ```bash
 set -o pipefail

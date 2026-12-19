@@ -18,3 +18,6 @@
 ## First use
 - PR #2 landed in feat/bootstrap. Keep working on PR #1. README provides a phone-first trial and GUIDE.md covers downloads, interactive preview, editing, setup and testing.
 - Clean archive setup.sh and test.sh passed. Reviewed images and tested the purple mask in a separate copy. Normalizing the three mask colours reproduced the original SVG exactly. No changes to the committed artwork. iPhone Safari and desktop editors still need manual review.
+
+## Public introduction
+- README now introduces the examples, download formats, reproduction steps and licensing scope. GUIDE.md supports visitors without upstream write access. All 51 local link and image references checked. bash test.sh passed in a temporary copy and rendered examples were reviewed.
