@@ -2,10 +2,23 @@ import * as k from './anatomy/kit/iso-kit.mjs'
 import * as A from './anatomy/kit/audit.mjs'
 import fs from 'node:fs'
 import pptxgen from 'pptxgenjs'
-import {chromium} from 'playwright-core'
+import { launchBrowser } from './scripts/browser.mjs'
 import assert from 'node:assert/strict'
-const dir=process.argv[2], read=f=>fs.readFileSync(dir+'/'+f,'utf8'), save=(f,v)=>fs.writeFileSync(dir+'/'+f,v)
+import { draw as drawEtching } from './plasma/annotations.mjs'
+import { draw as drawCache } from './kv/annotations.mjs'
+
+// Only the three slide examples share this format. plasma-v2 has its own renderer.
+const annotations = new Map([
+  ['plasma', drawEtching],
+  ['kv', drawCache],
+  ['executive', drawCache],
+])
+const [name, dir = name] = process.argv.slice(2)
+const draw = annotations.get(name)
+if (!draw) throw new Error('Expected plasma, kv or executive. For plasma-v2 use npm run render -- plasma-v2.')
+const read=f=>fs.readFileSync(dir+'/'+f,'utf8'), save=(f,v)=>fs.writeFileSync(dir+'/'+f,v)
 const s=JSON.parse(read('scene.json')), c=s.palette
+assert.equal(s.sceneId, name, 'Scene ID does not match the requested example')
 const ppt=new pptxgen()
 ppt.layout='LAYOUT_WIDE'
 const slide=ppt.addSlide(), ink='142B47', soft='425B73'
@@ -23,7 +36,7 @@ A.settle(R,P,{states:[0],step:1})
 A.auditOrExit(R,P,{argv:['--audit'],frames:[0],apart:false})
 const body=R.items.sort((a,b)=>a.key-b.key).map(o=>o.svg).join('')
 const wrap=v=>'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1600" height="900" viewBox="0 0 1600 900">'+v+'</svg>'
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium'})
+const browser=await launchBrowser()
 const page=await browser.newPage({viewport:{width:1600,height:900},deviceScaleFactor:2})
 await page.setContent('<style>body{margin:0}</style>'+wrap(body))
 slide.addImage({data:'data:image/png;base64,'+(await page.screenshot({omitBackground:true})).toString('base64'),x:0,y:0,w:1600/120,h:7.5,objectName:'Anatomy solids'})
@@ -53,30 +66,7 @@ s.notes.forEach(([key,title,...lines],j)=>{
  label(1057,y,title,31,c[key])
  lines.forEach((t,l)=>label(1057,y+43+l*33,t,26,soft,false))
 })
-if(dir==='plasma'){
- for(const [j,[x,y]] of [[190,212],[218,177],[242,140],[270,118],[279,78]].entries()){
-  const [u,v]=project(x,y,68), top=235+(j%2)*44
-  dot(u,top,17,c.ion)
-  label(u-9,top+9,'+',29,'FFFFFF')
-  line(u,top+24,u,v-10,c.ion)
- }
- for(const [x,y] of [[219,222],[239,196],[272,165],[265,132],[199,159],[238,112],[261,78]]){
-  const [u,v]=project(x,y,68)
-  dot(u,v-4,7,c.neutral)
- }
- for(const [x,y] of [[186,250],[266,230],[301,303],[365,199],[448,210],[623,226],[685,278],[733,238],[780,325],[690,385],[260,332],[730,356]]){
-  dot(x,y,10,c.neutral)
- }
- line(301,315,348,376,c.neutral)
- line(675,304,604,392,c.neutral)
- const [u,v]=project(265,209,68)
- line(u,v-8,u,428,c.product)
- dot(u,404,15,c.product)
- dot(u+15,395,8,c.product)
- dot(u-11,391,8,c.product)
- ;[['mask','Mask'],['silicon','Silicon substrate'],['ion','Ar⁺ ion'],['neutral','Cl radical'],['product','Ejected product']].forEach(([m,t],j)=>{
- const x=[81,241,532,682,875][j];dot(x,825,11,c[m]);label(x+24,834,t,24)})
-}else (await import('./cache.mjs')).draw({s,c,label,dot,line,project})
+draw({s,c,label,dot,line,project})
 label(1210,833,'Conceptual  /  Not to scale',23,soft,false)
 const layer=(id,v)=>'<g inkscape:groupmode="layer" inkscape:label="'+id+'" id="'+id+'">'+v+'</g>'
 const svg=wrap('<rect width="1600" height="900" fill="white"/>'+layer('Solids',body)+layer('Annotations',art))

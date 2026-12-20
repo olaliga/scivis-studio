@@ -111,7 +111,7 @@ function show(topicIndex,viewIndex=0){
     $('#links').append(link('原始檔 ↗',path),link('驗證紀錄 ↗',path.replace('/tree/','/blob/')+'/validation.json'))
   } else {
     $('#draft p').textContent=topic.question
-    $('#draft code').textContent='python scripts/new_figure.py trial-'+topic.id+' --case '+topic.id
+    $('#draft code').textContent='python3 scripts/new_figure.py trial-'+topic.id+' --case '+topic.id
     $('figcaption').textContent='只建立需求與驗收清單，尚無正式圖稿。'
     $('#scope').textContent='下一步可把下方需求交給有專案存取權的程式助理。'
   }
@@ -121,6 +121,6 @@ $('#copy').onclick=async()=>{
   catch{$('#brief').select();$('#status').textContent='已選取，請手動複製'}
 }
 if(topics.length) show(0)
-else document.querySelector("main").textContent="請先執行 python gallery/build.py，再開啟 drafts/scivis-gallery.html。"
+else document.querySelector("main").textContent="請先執行 python3 gallery/build.py，再開啟 drafts/scivis-gallery.html。"
 </script>
 </html>

@@ -1,4 +1,17 @@
 {
+  "name": "scivis-studio",
+  "private": true,
+  "engines": {
+    "node": ">=20.10.0",
+    "npm": ">=9"
+  },
+  "scripts": {
+    "doctor": "bash scripts/doctor.sh",
+    "setup": "bash setup.sh",
+    "render": "bash scripts/render.sh",
+    "test": "bash test.sh",
+    "overview": "node scripts/overview.mjs"
+  },
   "dependencies": {
     "playwright-core": "^1.66.1",
     "pptxgenjs": "^4.0.1"

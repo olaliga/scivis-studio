@@ -1,15 +1,23 @@
 # 工程盤點與目標架構
 
-盤點基準為 [18f6dfb](https://github.com/olaliga/scivis-studio/tree/18f6dfb)。下表列出該版本已存在的能力。新實驗與未完成工作見[工作清單](../../BACKLOG.md)。
+[安裝與第一次重建](../../INSTALL.md) · [工作清單](../../BACKLOG.md) · [產品與研究](../../ROADMAP.md)
 
-| 現有入口 | 可以重用 | 限制與優先處置 |
-|---|---|---|
-| [setup.sh](../../setup.sh)、[lines.sh](../../lines.sh) | 固定 MIT Anatomy 版本，官方小範例及線端測試 | Linux Chromium，首次需聯網。確認載入正確頁面且端點數大於零 |
-| [render.mjs](../../render.mjs) | Anatomy 投影、靜態實體審核、SVG、PNG、HTML、PptxGenJS | 以資料夾名稱選 plasma 或快取。其他目錄會走快取分支。文字及箭頭使用流水編號。不可拿來渲染任意新 scene |
-| [cache.mjs](../../cache.mjs)、[cache-scene.py](../../cache-scene.py) | 兩種受眾共用張量與形狀檢查 | T 固定 3，顏色借用材料鍵名。重建兩份 JSON 會覆寫修改。抽出 K/V 語意與圖樣 |
-| [plasma-v2/render.mjs](../../plasma-v2/render.mjs) | 五個實體、分層 SVG、透明素材、窄螢幕按鈕 | 額外剖面覆蓋與固定引線分屬不同座標。攝影機移動要重審。沒有投影片輸出 |
-| [verify.py](../../verify.py)、[v2 檢查](../../plasma-v2/verify.py) | SVG XML、尺寸、唯一 ID、PPTX 結構、放大鏡範圍 | 手動編輯只測部分 XML，幾何稽核只涵蓋實體。舊報告須搭配本次 log，Python 不可用 -O 跳過 assert |
-| [test.sh](../../test.sh) | 重建現有四組產物及驗證 | 寫回同名檔案。測試前另存手改輸出，建議在乾淨副本執行 |
+第一次修改專案時，先分辨**輸入**（scene.json 與知識來源）、**繪製**（共用程式與個別標註）、**輸出**（SVG、PNG、HTML、適用的 PPTX）和**驗證**（check.log、validation.json）。四個範例保持原路徑，避免破壞既有 GitHub 圖庫與外部連結。
+
+## 執行入口
+
+| 入口 | 責任與邊界 |
+|---|---|
+| [setup.sh](../../setup.sh) | [doctor.sh](../../scripts/doctor.sh) 先查系統工具。[environment.sh](../../scripts/environment.sh) 集中 Python 選擇與 Anatomy 版本。[線端檢查](../../scripts/check-lines.mjs) 在本機臨時連接埠提供單一 HTML 給上游工具。 |
+| [browser.mjs](../../scripts/browser.mjs) | 統一瀏覽器路徑，安裝前不必匯入 Playwright。兩種繪圖流程、圖庫測試、介紹 PDF 和混合實驗使用相同啟動介面。 |
+| [render.sh](../../scripts/render.sh) | npm run render 依已知範例選繪圖與驗證程式。預設複製輸入到新的 drafts 子目錄，只有明確的 --in-place 才寫回範例。未知名稱在建立輸出前中止。 |
+| [render.mjs](../../render.mjs) | 三個 16:9 場景共用 Anatomy、圖層及 PPTX 輸出。依範例名稱選擇[蝕刻標註](../../plasma/annotations.mjs)或 [KV 標註](../../kv/annotations.mjs)，核對 sceneId。直接呼叫仍會寫回範例。 |
+| [cache-scene.py](../../cache-scene.py) | 舊版場景生成工具，會覆寫 kv、executive 輸入，日常重建不執行。T 固定 3，顏色仍沿用材料鍵名。[cache.mjs](../../cache.mjs) 保留原有匯入路徑。 |
+| [plasma-v2/render.mjs](../../plasma-v2/render.mjs) | 獨立的分層插圖與透明素材。幾何與引線分屬不同座標。沒有投影片輸出。 |
+| [verify.py](../../verify.py) 與 [v2 驗證](../../plasma-v2/verify.py) | 依不同格式核對 SVG、PNG、適用的 PPTX 及稽核紀錄。關閉 Python assert 時拒絕執行。 |
+| [test.sh](../../test.sh) | 逐案呼叫 render.sh --in-place，執行 Python 和 Node 測試並重建與測試離線圖庫。應先備份手改輸出。 |
+
+**新增場景時**，先以 [新題目工具](../../scripts/new_figure.py) 建立草稿。現有的單圖入口只接受四個已知名稱。任意場景加指定輸出目錄的通用 CLI 仍待 SCV-003、007 完成。
 
 ## 優先解決的相容性問題
 

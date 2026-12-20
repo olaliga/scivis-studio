@@ -1,16 +1,15 @@
-#!/bin/bash
-set -eu
-rev=1482e8469b0a9e0d8cc18ea2740a01423d29ae80
-if [ ! -d anatomy ]; then
- git clone --no-checkout https://github.com/wheresryan22/anatomy.git anatomy
- git -C anatomy checkout --detach "$rev"
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+source scripts/environment.sh
+
+bash scripts/doctor.sh
+if [[ ! -d anatomy ]]; then
+  git clone --no-checkout https://github.com/wheresryan22/anatomy.git anatomy
+  git -C anatomy checkout --detach "$ANATOMY_REV"
 fi
-test "$(git -C anatomy rev-parse HEAD)" = "$rev"
-git -C anatomy diff --exit-code HEAD -- kit scripts examples/dial-indicator
-npm ci --ignore-scripts
-git --version
-node --version
-python --version
-chromium --version
+check_anatomy
+npm ci --ignore-scripts --no-audit --no-fund
 node anatomy/examples/dial-indicator/build.mjs --light
-bash lines.sh anatomy/examples/dial-indicator dial-indicator-light.html
+bash lines.sh anatomy/examples/dial-indicator dial-indicator-light.html --require-lines
+echo 'Setup OK. Try npm run render -- plasma-v2'

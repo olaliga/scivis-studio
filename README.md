@@ -2,11 +2,9 @@
 
 **讓工程師把技術說明變成能查證、能修改、能再次使用的科學插圖。** 在 Codex 說明要給誰看、要解釋什麼，Agent 便可依本庫流程查證、建立場景、撰寫繪圖程式並驗證。新題目仍需逐案製作。
 
-[一頁 PDF](docs/product/overview.pdf) · [30 秒介紹與三分鐘展示](docs/product/INTRO.md) · [產品路線圖](ROADMAP.md) · [四種產圖方法與研究計畫](RESEARCH_ROADMAP.md)
+**[安裝與環境需求](INSTALL.md) · [我有新題目](GUIDE.md#new-figure) · [看圖與下載](gallery/README.md) · [一頁 PDF](docs/product/overview.pdf)**
 
-目前為開發原型。兩個主題共五種圖稿可直接瀏覽，四種方法仍在研究中。
-
-**[我有新題目，怎麼開始？](GUIDE.md#new-figure) · [手機圖庫](gallery/README.md) · [下載與編輯圖稿](GUIDE.md#下載與手動編輯) · [在電腦上重建](GUIDE.md#電腦安裝與測試) · [用 Codex 修改](GUIDE.md#用-codex-改圖)**
+這是開發中的原型。兩個主題共五種圖稿可以直接使用，四種產圖方法仍在研究中。[30 秒介紹與三分鐘展示](docs/product/INTRO.md) · [產品路線圖](ROADMAP.md) · [研究計畫](RESEARCH_ROADMAP.md)
 
 <table>
 <tr>
@@ -18,6 +16,31 @@
 <td><strong>LLM KV Cache</strong><br>用兩組張量說明生成下一個 token 時，模型如何重用先前的計算。</td>
 </tr>
 </table>
+
+## 我需要安裝什麼？
+
+| 我想做的事 | 需要的工具 | 第一步 |
+|---|---|---|
+| 直接拿圖、改投影片 | 瀏覽器，編輯時另選 Inkscape 或 PowerPoint | [挑選現有圖稿](#我想直接使用圖稿) |
+| 用自己的題目請 AI 畫圖 | 能讀取專案的 Codex 工作區 | [複製需求到對話](GUIDE.md#new-figure) |
+| 在電腦看互動圖庫、建立需求草稿 | Python 3.9 以上，僅用標準庫 | [Python 快速試用](INSTALL.md#python) |
+| 修改場景、重新產生圖檔 | Bash、Git、Python、Node.js、npm、Chromium 或 Chrome | [完整安裝清單](INSTALL.md#tools) |
+
+### 第一次在電腦上重建一張圖
+
+建議用 Linux、Python 3.12、Node.js 24。先準備[系統工具](INSTALL.md#tools)，再從終端機執行以下指令。已有開發版副本時，直接在專案根目錄從第三行開始。
+
+```bash
+git clone --branch feat/bootstrap https://github.com/olaliga/scivis-studio.git
+cd scivis-studio
+bash scripts/doctor.sh
+npm run setup
+npm run render -- plasma-v2
+```
+
+看到 **Preview** 後，用瀏覽器開啟該行的 HTML 路徑。每次試跑都會在 `drafts/` 建立新資料夾，裡面有預覽、SVG、PNG 和驗證紀錄。原本的圖稿保持不變。接下來可以試[把遮罩改成紫色](GUIDE.md#只改一張圖)。
+
+Python 沒有額外的 pip 套件。[requirements.txt](requirements.txt) 說明 Python 需求。安裝腳本依 [package-lock.json](package-lock.json) 安裝 Node.js 套件並下載指定版本的 [Anatomy](https://github.com/wheresryan22/anatomy)。遇到問題請看[安裝排錯](INSTALL.md#常見問題)。
 
 ## 我想直接使用圖稿
 
@@ -31,23 +54,17 @@
 
 PowerPoint 裡的文字、箭頭與圓點可以分別編輯，立體結構則是一張合成圖片。若要改動個別材料或張量，請選 SVG 或從場景重新產圖。
 
-## 我想自己產圖
+## 要改程式，從哪裡看？
 
-**想用自己的題目？** [試用圖稿草稿工具與離線圖庫](GUIDE.md#探索開發中的工具)。只需 Python 就能建立一份新需求及驗收清單。新題目仍需 Agent 或開發者撰寫場景與繪圖程式。
+| 內容 | 位置 |
+|---|---|
+| 範例的場景、圖稿、檢查紀錄 | [plasma-v2](plasma-v2/)、[plasma](plasma/)、[kv](kv/)、[executive](executive/) |
+| 安裝、瀏覽器設定與單圖重建 | [scripts/](scripts/) 及 [npm 指令](package.json) |
+| 圖庫與下載 | [gallery/](gallery/) |
+| 固定題目、測試和研究 | [benchmarks/](benchmarks/)、[tests/](tests/)、[research/](research/) |
+| 產品、設計決策與開發進度 | [docs/](docs/)、[DECISIONS](DECISIONS.md)、[PROGRESS](PROGRESS.md) |
 
-目前的開發版提供命令列工具。以電漿蝕刻為例，[scene.json](plasma-v2/scene.json) 定義材料配色、幾何與相機，[render.mjs](plasma-v2/render.mjs) 使用 [Anatomy](https://github.com/wheresryan22/anatomy) 建立立體剖面，再加入粒子與標註。
-
-在備有 Git、Node.js 24、npm、Python 3.12（指令為 `python`）和 `/usr/bin/chromium` 的 Linux 環境執行以下指令。
-
-```bash
-git clone --branch feat/bootstrap https://github.com/olaliga/scivis-studio.git
-cd scivis-studio
-bash setup.sh && bash test.sh
-```
-
-成功後可開啟 `plasma-v2/preview.html` 查看圖解，在 `plasma-v2/validation.json` 檢查驗證結果。想試著改一個參數，可照[單圖重建教學](GUIDE.md#只改一張圖)更換遮罩配色。重建會覆寫同名輸出，請先另存手動修改的圖稿。
-
-也可以讓能讀取專案的 AI 程式助理代為修改與驗證。[Codex 操作範例](GUIDE.md#用-codex-改圖)提供可直接複製的指令。
+[工程結構與繪圖入口](docs/engineering/ARCHITECTURE.md) · [完整測試說明](GUIDE.md#重建全部) · [用 Codex 修改](GUIDE.md#用-codex-改圖)
 
 ## 科學依據與使用範圍
 

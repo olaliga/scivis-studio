@@ -1,6 +1,6 @@
 // A reversible raster-layer experiment on the trusted, local plasma-v2 export.
 // No model calls. Rasterize only the shadow, then check the actual composition.
-import { chromium } from 'playwright-core'
+import { launchBrowser } from '../scripts/browser.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { strict as assert } from 'node:assert'
 import { iso } from '../anatomy/kit/iso-kit.mjs'
@@ -13,7 +13,7 @@ const {section, camera, ions} = scene
 assert(ions.length > 0)
 const landings = ions.map(([x,y]) => iso([x,y,section.floor],camera))
 
-const browser = await chromium.launch({executablePath:'/usr/bin/chromium'})
+const browser = await launchBrowser()
 try {
   const page = await browser.newPage({viewport:{width:1500,height:1130}})
   await page.route('**/*', route => route.abort())

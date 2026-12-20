@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
-import { chromium } from 'playwright-core'
+import { launchBrowser } from '../scripts/browser.mjs'
 
 const root = new URL('../', import.meta.url)
 const preview = process.argv.includes('--preview')
-const browser = await chromium.launch({executablePath:'/usr/bin/chromium'})
+const browser = await launchBrowser()
 try {
   const page = await browser.newPage({viewport:{width:390,height:850},hasTouch:preview,isMobile:preview,acceptDownloads:true})
   const errors = []

@@ -1,0 +1,3 @@
+# SciVis Studio uses only the Python 3.9+ standard library.
+# No pip install is required for the gallery, draft CLI or validation.
+# Full rendering also needs Node.js, npm, Git and Chromium. See INSTALL.md.

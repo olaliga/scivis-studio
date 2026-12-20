@@ -1,11 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
-for d in plasma kv executive; do
- node render.mjs "$d" | tee "$d/check.log"
+cd "$(dirname "$0")"
+source scripts/environment.sh
+check_python
+for name in plasma kv executive plasma-v2; do
+  bash scripts/render.sh "$name" --in-place
 done
-python verify.py plasma kv executive
-node plasma-v2/render.mjs | tee plasma-v2/check.log
-python plasma-v2/verify.py
-python -m unittest discover -s tests -v
-python gallery/build.py
+"$PYTHON" -m unittest discover -s tests -v
+node --test tests/runtime.test.mjs
+"$PYTHON" gallery/build.py
 node gallery/test.mjs

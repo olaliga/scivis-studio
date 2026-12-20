@@ -1,6 +1,6 @@
 # 四領域共用評測
 
-讀取 [cases.json](cases.json) 的 brief、question、mustShow、edit、source，記錄 Git revision 後凍結。每個比較組共用同一份技術事實、使用者意圖、工程受眾、可見元素及尺寸要求。改需求時建立新一輪，保留失敗樣本。用 `python scripts/new_figure.py trial-01 --case etching` 建立試驗草稿。
+讀取 [cases.json](cases.json) 的 brief、question、mustShow、edit、source，記錄 Git revision 後凍結。每個比較組共用同一份技術事實、使用者意圖、工程受眾、可見元素及尺寸要求。改需求時建立新一輪，保留失敗樣本。用 `python3 scripts/new_figure.py trial-01 --case etching` 建立試驗草稿。
 
 | 案例 | 核對方法 | 目前可驗證 | 尚不能推論 |
 |---|---|---|---|

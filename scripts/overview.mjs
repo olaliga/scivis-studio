@@ -1,9 +1,9 @@
 // Run node scripts/overview.mjs after installing the repository dependencies.
 import {readFile} from 'node:fs/promises'
-import {chromium} from 'playwright-core'
+import { launchBrowser } from './browser.mjs'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
-const browser = await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium'})
+const browser = await launchBrowser()
 try {
   const page = await browser.newPage()
   const source = new URL('../docs/product/overview.html',import.meta.url)

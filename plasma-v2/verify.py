@@ -1,9 +1,12 @@
 import json
 import struct
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-root = Path(__file__).parent
+if not __debug__:
+    raise SystemExit("Validation needs assertions. Unset PYTHONOPTIMIZE and omit -O.")
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
 scene = json.loads((root/'scene.json').read_text())
 report = {}
 for name, size in [('figure', (3000,2260)), ('art',(2500,2200))]:

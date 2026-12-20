@@ -2,9 +2,12 @@ import * as k from '../anatomy/kit/iso-kit.mjs'
 import * as A from '../anatomy/kit/audit.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import {chromium} from 'playwright-core'
-process.chdir(new URL('.',import.meta.url).pathname)
-const {section:s,camera:P,palette,ions}=JSON.parse(fs.readFileSync('scene.json'))
+import { launchBrowser } from '../scripts/browser.mjs'
+import { fileURLToPath } from 'node:url'
+process.chdir(process.argv[2] ?? fileURLToPath(new URL('.',import.meta.url)))
+const scene=JSON.parse(fs.readFileSync('scene.json'))
+assert.equal(scene.sceneId, 'plasma-v2')
+const {section:s,camera:P,palette,ions}=scene
 const {width:w,depth:d,floor:f,relief:h,mask:m,opening:[a,b]}=s
 assert(0<a&&a<b&&b<w&&Math.min(d,f,h,m)>0)
 const q=(...p)=>k.iso(p,P), R=A.recorder(P)
@@ -91,7 +94,7 @@ const overlay=layer('Detail',lens+micro)+layer('Labels',labels+text(1435,1088,'C
 function svg(content,art=false){
  const dimensions=art?'width="1250" height="1100" viewBox="60 0 1250 1100"':'width="1500" height="1130" viewBox="0 0 1500 1130"'
  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" ${dimensions} font-family="Arial,sans-serif"><defs>${defs}</defs>${content}</svg>`}
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium'})
+const browser=await launchBrowser()
 const page=await browser.newPage({viewport:{width:1500,height:1130},deviceScaleFactor:2})
 for(const [name,body] of [['figure','<rect width="1500" height="1130" fill="white"/>'+base+overlay],['art',base]]){
  const v=svg(body,name==='art')

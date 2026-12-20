@@ -44,3 +44,10 @@
 - 已整理[產品版本](ROADMAP.md)、[研究方法](RESEARCH_ROADMAP.md)、[介紹講稿](docs/product/INTRO.md)與[一頁 PDF](docs/product/overview.pdf)。下一項底層工作 SCV-003，SCV-013 可先觀察首次使用。
 - Passed　隔離副本重跑既有 bash test.sh，檢視圖稿。Chromium 禁止本機檔案網址，改用記憶體內嵌圖檔。縮短版面後通過 320、390、793 px 寬度檢查並確認 A4 單頁與圖文顯示。
 - Not Tested　完整 A/B/C/D 控制比較、陌生讀者理解、領域審查及實機驗收。無研究結論升級為預設功能。
+
+## SCV-007 / 013 安裝與重構
+
+- [安裝說明](INSTALL.md)、[共用執行入口](docs/engineering/ARCHITECTURE.md)、[環境與輸入測試](tests/runtime.test.mjs)。四個既有範例可單獨重建，SCV-007 仍待 SCV-003 的任意場景與格式驗證。
+- Passed　Debian 13 全新副本下載固定 Anatomy，npm ci 安裝，重跑 setup 也通過。Node.js 24.22.3、npm 11.19.1、Chromium 156、Python 3.12.14 與 3.13.5。含空格的自訂瀏覽器路徑可用。原始範例 0/367 懸空，刻意提供 0/0 的反例會被拒絕。以 Python -S 試建需求及離線圖庫，無需第三方 Python 套件。
+- Passed　四組隔離試跑未改動原範例，逐一比對 figure.svg 一致。隔離副本跑 npm test 和 bash test.sh，7 個 Python、3 個 Node 測試、四組輸出和 390/1280 px 圖庫通過。檢視五張圖稿，所有 SVG 含 art.svg 與原稿一致。混合實驗及單頁 PDF 重建通過。沙箱第一次執行 Node 子程序出現 EPERM，允許子程序後驗證通過。
+- Not Tested　最低版本組合、macOS、Windows/WSL2、新使用者計時、iPhone 和桌面編輯軟體。下一步 SCV-003，SCV-013 繼續觀察首次安裝與新題目交付。
