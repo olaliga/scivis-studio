@@ -4,7 +4,7 @@
 
 **[三種 Agent 快速開始](docs/agents.md) · [安裝與環境需求](INSTALL.md) · [我有新題目](GUIDE.md#new-figure) · [看圖與下載](gallery/README.md) · [一頁 PDF](docs/product/overview.pdf)**
 
-三個 CLI 已在 Linux 測得可辨識同一份 Skill。跨模型產圖與改圖效果仍待[同題驗證](benchmarks/agents.md)。兩個主題共五種圖稿可以直接使用，四種產圖方法仍在研究中。[30 秒介紹與三分鐘展示](docs/product/INTRO.md) · [產品路線圖](ROADMAP.md) · [研究計畫](RESEARCH_ROADMAP.md)
+三個 CLI 已在 Linux 測得可辨識同一份 Skill。跨模型產圖與改圖效果仍待[同題驗證](benchmarks/agents.md)。兩個主題共五種圖稿可以直接使用，四種產圖方法仍在研究中。[30 秒介紹與三分鐘展示](docs/product/INTRO.md) · [產品路線圖](ROADMAP.md) · [研究計畫](RESEARCH_ROADMAP.md) · [四種方法首次試跑](docs/research/ETCHING_01.md)
 
 <table>
 <tr>

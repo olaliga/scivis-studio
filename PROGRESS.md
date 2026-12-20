@@ -1,3 +1,5 @@
+**最新進度見文末 [Sprint 1](docs/engineering/SPRINT_1.md)。** 以下依執行順序記錄，各節所列下一步為當時狀態。
+
 # Bootstrap and benchmarks
 - Passed · Git clone with Cloud network permission, original light dial build, upstream lines check (0 floating of 367 endpoints). See bootstrap.log. Sandbox Chrome failed SIGTRAP, file URLs blocked. A busy port produced an empty result. Only the final loopback HTTP 200 run counts.
 - Passed · three conceptual renders, source review in plasma/knowledge.md and kv/knowledge.md, static geometry audit (5, 14, 14 solids), visual PNG review and Chromium 390px width check. Initial substrate support error corrected by anchoring z=0. Repositioned labels and paths after visual review.
@@ -57,3 +59,12 @@
 - Passed　Linux 隔離 HOME 與暫存專案執行 `python3 scripts/check_agents.py --probe codex claude opencode`。Codex CLI 0.172.0-alpha.2、Claude Code 2.1.353、OpenCode 1.19.6 各回報一個 scivis-studio 入口。臨時安裝的客戶端未加入專案依賴。初次 Codex 探測因缺暫存 HOME 失敗，建立目錄後通過。暫存區 helper alias 警告不影響 skills/list。
 - Passed　隔離副本 bash test.sh，9 個 Python、3 個 Node 測試及 390/1280 px 圖庫通過，已檢視五種圖稿。
 - Not Tested　未送模型提示。自動選用、登入後的繪圖修改、桌面與行動客戶端、跨平台連結相容性仍待實測。下一項 SCV-024 依[共用試驗](benchmarks/agents.md)核對 KV Cache，底層工程仍為 SCV-003。
+
+## Sprint 1 · 四包交付待審
+
+- [工作單與下一輪](docs/engineering/SPRINT_1.md)　#3 SCV-003、008 兩種唯讀場景，#4 SCV-019、020、022 蝕刻四組試驗，#5 SCV-015、016、018 構圖與審圖，#6 SCV-021、022 試驗工具。沿用 feat/bootstrap 與 PR #1。
+- Passed　隔離副本執行 `bash test.sh`。四組重建、26 個 Python 與 3 個 Node 測試、390 和 1280 px 圖庫通過，檢視五種輸出。另以 jsonschema Draft 2020-12 驗證兩份投影，無新增必要套件。補上標註的位置資訊後重跑 26 個 Python 測試及四份蝕刻 SVG 檢查通過。
+- Passed　`node research/hybrid.mjs` 重現既有 D0。新 [A/D 試驗](docs/research/ETCHING_01.md) 分別測試無素材及使用生成光影的重建，四份輸出均有六個可見落點中心。A 與 D 都可只改兩條遮罩，光影可完整移除。私人報告的離線 HTML 在 Chromium 390 px 可載入七張圖片，逐頁檢視七頁 PDF。
+- Failed　B 與 C 無獨立遮罩。B 有離子落點遮擋，C 的 Product 標籤移位後仍有引線交叉。紀錄保留在本機，公開庫僅收錄程式、說明及指紋。
+- Not Tested　真人理解、獨立領域審查、iPhone Safari、桌面編輯器存檔重開、成本比較及從空白到驗收的完整計時。無方法排名。
+- **下一項**　產品 SCV-007 指定場景副本重建，研究 SCV-022 KV Cache 四組複驗。SCV-013 可同步觀察新使用者第一次建立需求。
