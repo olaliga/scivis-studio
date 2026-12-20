@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SciVis Studio｜科學插圖工作流程與四種研究方法</title>
+<style>
+@page { size:A4; margin:0 }
+*{box-sizing:border-box}body{margin:0 auto;padding:30px 40px;max-width:794px;color:#15334a;font:16px/1.6 "Noto Sans CJK TC",sans-serif;print-color-adjust:exact}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer{font-size:13px;font-weight:bold;color:#006b68}
+header{letter-spacing:1px;border-bottom:2px solid #167d76;padding-bottom:10px}
+h1{font:bold 48px Arial;margin:22px 0 0;letter-spacing:-2px}
+h2{font-size:25px;margin:2px 0 9px}p{margin:0 0 12px}
+h3{margin:16px 0 8px;font-size:19px;color:#006b68}
+.row{align-items:start;gap:20px}figure{margin:0;flex:1}
+img{display:block;width:100%;height:183px;object-fit:contain}
+figcaption,small{font-size:14px;line-height:1.6}b{display:block;font-size:16px;margin:4px 0 2px}
+section{display:grid;grid-template-columns:37px 175px 1fr;align-items:center;gap:8px;border-top:1px solid #cfdee3;padding:8px 0;font-size:15px}
+strong{font:bold 23px Arial;color:#007670}section b{margin:0}
+aside{background:#e9f5f2;padding:13px 16px;margin-top:14px;font-size:15px}
+footer{margin-top:18px}a{color:inherit}
+@media screen and (max-width:650px){body{padding:18px}.row{display:block}figure{margin:15px 0}section{grid-template-columns:28px 1fr}section span{grid-column:2}h1{font-size:38px}h2{font-size:21px}footer{flex-wrap:wrap}}
+</style>
+<header><span>SCIVIS STUDIO　 /　科學與技術插圖</span><span>開發原型</span></header>
+<h1>SciVis Studio</h1>
+<h2>從一句技術說明，到一張能查證、能改的圖</h2>
+<p>工程師說明要給誰看、希望對方看懂什麼。AI 助理查閱資料，把物件與關係寫進場景，再用程式繪圖。開會後想改一支箭頭，可以指定物件、重畫並比對其他部分。</p>
+<h3>已能展示　兩個主題，五種圖稿</h3>
+<div class="row">
+<figure><img src="../../plasma-v2/figure.png" alt="電漿蝕刻剖面"><figcaption><b>電漿蝕刻　｜　讓讀者看清離子落點</b>剖面圖、透明素材與簡報版。分層 SVG 可修改標註與材料配色。</figcaption></figure>
+<figure><img src="../../kv/figure.png" alt="KV Cache 工程版"><figcaption><b>KV Cache　｜　同一機制，兩種受眾</b>工程版標出張量形狀，主管版說明哪些資料能重用。兩版共用同一組快取範例。</figcaption></figure>
+</div>
+<h3>研究中　四種方法，接受同一道改圖要求</h3>
+<p>「請把兩側遮罩改成紫色，溝槽、粒子和文字都保持原樣。」</p>
+<section><strong>A</strong><b>程式化繪圖</b><span>用座標和參數畫出每個物件。已有可重建的分層圖稿，接著量測製作新題目的工時。</span></section>
+<section><strong>B</strong><b>直接生成圖片</b><span>模型依需求一次出圖。首輪試作可看構圖，但無法在 PNG 裡單獨選取遮罩。</span></section>
+<section><strong>C</strong><b>先規劃，再生成與審圖</b><span>先列必要關係，審查初稿後修正。好構圖可再用程式重建。待測錯漏減少多少、重建需多久。</span></section>
+<section><strong>D</strong><b>向量與生成素材混合</b><span>程式控制幾何與文字，模型只補光影或材質。已試過獨立替換陰影，生成素材仍待驗證。</span></section>
+<aside><b>下一步　讓第一次使用的人帶自己的題目來試</b>從手機看初稿，到只改一處、下載並在隔天重建。比較科學正確性、讀者理解、編輯成功率與總工時。四種方法尚未完成同條件評測。</aside>
+<footer><a href="https://github.com/olaliga/scivis-studio/tree/feat/bootstrap">GitHub　olaliga/scivis-studio ↗</a><span>原理示意　·　待領域專家審查</span></footer>
+</html>

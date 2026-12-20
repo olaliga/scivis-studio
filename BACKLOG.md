@@ -24,6 +24,8 @@
 
 ## Research Track
 
+[四種方法與七條研究線](RESEARCH_ROADMAP.md)記錄假設、驗證方式與需求觸發條件。SCV-001 的[介紹講稿](docs/product/INTRO.md)與[產品版本規劃](ROADMAP.md)已整理，SCV-022 的比較結果仍待實測。
+
 | 任務 | 線 / 優先 | 狀態 | 依賴 | 要驗證的問題與結案條件 |
 |---|---|---|---|---|
 | SCV-014 PaperBanana 研究 | A / P0 | 完成 | — | [論文、指定版本原始碼、授權與取捨](docs/research/PAPERBANANA.md)。研究範圍不含重現上游模型 |

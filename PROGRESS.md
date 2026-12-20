@@ -38,3 +38,9 @@
 - 新增[靜態圖庫](gallery/README.md)、[新題目教學](GUIDE.md#new-figure)與可選的本機 HTTP 下載。新圖的場景、繪圖程式及驗證由 Agent 依題目編寫。
 - Passed　隔離副本 bash test.sh 通過，檢視四組圖稿和離線圖庫。啟動 python gallery/serve.py 後用 node gallery/test.mjs --preview 測試 Chromium 觸控，320、390、430 px 下五種檢視、13 份單檔下載與原檔比對通過。另解壓瀏覽器下載的 ZIP，五張 PNG 和離線 HTML 均與來源一致。
 - Not Tested　實機 iPhone Safari、首次使用者計時、兩份獨立陌生案例及人工驗收。下一步 SCV-013 請首次使用者自行提出題目、找到入口、檢閱及修改一處。架構工作仍按 SCV-003 進行。
+
+## SCV-001 / 022 專案介紹與研究規劃
+
+- 已整理[產品版本](ROADMAP.md)、[研究方法](RESEARCH_ROADMAP.md)、[介紹講稿](docs/product/INTRO.md)與[一頁 PDF](docs/product/overview.pdf)。下一項底層工作 SCV-003，SCV-013 可先觀察首次使用。
+- Passed　隔離副本重跑既有 bash test.sh，檢視圖稿。Chromium 禁止本機檔案網址，改用記憶體內嵌圖檔。縮短版面後通過 320、390、793 px 寬度檢查並確認 A4 單頁與圖文顯示。
+- Not Tested　完整 A/B/C/D 控制比較、陌生讀者理解、領域審查及實機驗收。無研究結論升級為預設功能。
