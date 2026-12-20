@@ -66,12 +66,32 @@
 
 ### 只改一張圖
 
-1. 先另存 [plasma-v2/scene.json](plasma-v2/scene.json) 的原始內容。用文字編輯器將其中 `palette.mask` 改成 `["#e5dcff","#a690ea","#574297"]` 並儲存。
-2. 在專案根目錄執行 `npm run render -- plasma-v2`。這次會建立新的輸出資料夾。
-3. 開啟終端機列出的 preview.html，與原版對照。兩側遮罩應變紫，粒子與標註應保持原樣。可再開啟同一資料夾的 figure.svg 單獨選取物件。
-4. 不想保留這次配色時，把 scene.json 改回原值。修改來源檔會影響下一次重建，輸出副本不會回寫來源。
+完成安裝後，在專案根目錄把原生場景複製成新檔，保留原稿。以下用 Python 只改兩條遮罩的共用色盤。
 
-要重建其他圖時，將名稱替換為 `plasma`、`kv` 或 `executive`。v1 的色碼不含 #，請看 [v1 場景](plasma/scene.json)。調整幾何或視角後需要人工檢查引線和落點。
+```bash
+mkdir -p drafts
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+scene = json.loads(Path("plasma-v2/scene.json").read_text())
+scene["palette"]["mask"] = ["#e5dcff", "#a690ea", "#574297"]
+with open("drafts/purple.json", "x") as file:
+    json.dump(scene, file, indent=2)
+PYTHON
+npm run render -- --scene drafts/purple.json --output drafts/purple-01
+```
+
+開啟 `drafts/purple-01/preview.html`，與原版對照。兩側遮罩應變紫，粒子與標註保持原樣。要再改時編輯 `drafts/purple.json`，最後一行改用新的目錄，例如 `drafts/purple-02`。指令會拒絕已存在的輸出目錄。若只需要 SVG 和 PNG，在最後加上 `--format svg,png`。
+
+另一種用法是先將 [kv/scene.json](kv/scene.json) 另存為 `drafts/kv.json`，把 `palette.product` 改成 `7A43D6`（不含 #），再執行下列指令。
+
+```bash
+npm run render -- --scene drafts/kv.json --output drafts/kv-purple
+```
+
+查看 `validation.json` 裡的 `rebuild`。與目前工作區模板相比，應只改變兩個已映射物件 `1-K3` 和 `1-V3`。Decode 圓點、標題及圖例也會沿用這個共用色。未映射的文字和圖形不在物件清單內。輸出的 `scene.json` 原樣保留，`source` 為原始參照，範例知識說明另存為同目錄的 `knowledge.md`。
+
+**支援範圍**　使用 `--scene` 時僅接受兩種原生格式 kv 和 plasma-v2。固定三個提示位置與六個離子。若更動相機、幾何或文字，必須另行核對落點、引線與科學敘述。預設包含 SVG、PNG、HTML，kv 另有部分物件可編輯的 PPTX，plasma-v2 另附透明素材。選擇格式只篩選最後交付檔案，驗證仍在暫存區執行完整重建。需要舊範例仍可用 `npm run render -- plasma` 或 `npm run render -- executive`。
 
 ### 重建全部
 

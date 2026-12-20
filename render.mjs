@@ -41,9 +41,10 @@ const page=await browser.newPage({viewport:{width:1600,height:900},deviceScaleFa
 await page.setContent('<style>body{margin:0}</style>'+wrap(body))
 slide.addImage({data:'data:image/png;base64,'+(await page.screenshot({omitBackground:true})).toString('base64'),x:0,y:0,w:1600/120,h:7.5,objectName:'Anatomy solids'})
 let art='',i=0
+const escapeText = t => t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function label(x,y,t,n=25,color=ink,b=true){
  const id='text-'+(++i)
- art+='<text id="'+id+'" x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" font-size="'+n+'" font-weight="'+(b?700:400)+'" fill="#'+color+'">'+t.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</text>'
+ art+='<text id="'+id+'" x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" font-size="'+n+'" font-weight="'+(b?700:400)+'" fill="#'+color+'">'+escapeText(t)+'</text>'
  slide.addText(t,{objectName:id,x:x/120,y:(y-n)/120,w:(1600-x)/120,h:n*1.25/120,fontFace:'Arial',fontSize:n*.6,bold:b,color,margin:0,wrap:false})
 }
 function dot(x,y,r,color){
@@ -71,7 +72,7 @@ label(1210,833,'Conceptual  /  Not to scale',23,soft,false)
 const layer=(id,v)=>'<g inkscape:groupmode="layer" inkscape:label="'+id+'" id="'+id+'">'+v+'</g>'
 const svg=wrap('<rect width="1600" height="900" fill="white"/>'+layer('Solids',body)+layer('Annotations',art))
 save('figure.svg',svg)
-const html='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>SciVis</title><style>body{margin:0;font:18px/1.45 sans-serif;color:#142b47}svg{width:100%;height:auto;display:block}section{margin:1em}@media(min-width:800px){section{display:none}}</style><main class="iso-plate">'+svg+'</main><section>'+s.notes.map(([,t,a,b])=>'<p><strong>'+t+'</strong><br>'+a+' '+b+'</p>').join('')+'</section>'
+const html='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>SciVis</title><style>body{margin:0;font:18px/1.45 sans-serif;color:#142b47}svg{width:100%;height:auto;display:block}section{margin:1em}@media(min-width:800px){section{display:none}}</style><main class="iso-plate">'+svg+'</main><section>'+s.notes.map(([,t,a,b])=>'<p><strong>'+escapeText(t)+'</strong><br>'+escapeText(a)+' '+escapeText(b)+'</p>').join('')+'</section>'
 save('preview.html',html)
 await page.setContent(html)
 await page.locator('svg').screenshot({path:dir+'/figure.png'})

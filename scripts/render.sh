@@ -6,8 +6,13 @@ source scripts/environment.sh
 
 usage() {
   echo 'Usage: npm run render -- {plasma-v2|plasma|kv|executive} [--in-place]' >&2
+  echo '       npm run render -- --scene file.json --output new-dir [--format svg,png]' >&2
   exit 2
 }
+if [[ ${1-} == --scene || ${1-} == --output || ${1-} == --format || ${1-} == --help ]]; then
+  check_python
+  exec "$PYTHON" -m scripts.render_scene "$@"
+fi
 name=${1-plasma-v2}
 if (( $# > 2 )) || [[ $# == 2 && ${2-} != --in-place ]]; then usage; fi
 case "$name" in

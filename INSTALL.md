@@ -78,7 +78,7 @@ npm run render -- plasma-v2
 2. **安裝與自測**　第二行等同 `bash setup.sh`。需要連線 github.com 與 registry.npmjs.org。腳本用 `npm ci --ignore-scripts` 重建 node_modules，執行原始 Dial Indicator 範例及線端檢查，使用短暫的 127.0.0.1 隨機連接埠。正常應見 `line ends: 0 of 367`、`console: clean` 和 `Setup OK`。只有 npm ci 不會取得 Anatomy。
 3. **取圖**　第三行會印出 `Preview:` 與 `Validation:` 的實際路徑。用瀏覽器開啟 preview.html，按「隱藏標註」。同目錄有 figure.svg、figure.png、場景副本及 validation.json。電漿蝕刻 v2 另有透明 art.svg 和 art.png。
 
-每次預設在 `drafts/render.隨機碼/範例名稱/` 產生新副本。修改原始 scene.json 後再執行即可比較兩版。drafts/ 不進 Git，請另存需要保留的成果。
+每次預設在 `drafts/render.隨機碼/範例名稱/` 產生新副本。可用[場景副本改色教學](GUIDE.md#只改一張圖)比較兩版。drafts/ 不進 Git，請另存需要保留的成果。
 
 | 想試什麼 | 指令 | 檔案影響 |
 |---|---|---|
@@ -87,6 +87,7 @@ npm run render -- plasma-v2
 | KV Cache 工程版 | `npm run render -- kv` | 新副本，含 PPTX |
 | KV Cache 主管版 | `npm run render -- executive` | 新副本，含 PPTX |
 | 單元測試 | `python3 -m unittest discover -s tests -v` 與 `node --test tests/runtime.test.mjs` | 不重畫範例 |
+| 指定自己的場景副本 | `npm run render -- --scene drafts/my.json --output drafts/result` | kv 或 plasma-v2 原生格式，輸出目錄須為新目錄 |
 | 更新單一範例 | `npm run render -- kv --in-place` | **覆寫** kv/ 的同名輸出 |
 | 完整回歸 | `npm test` 或 `bash test.sh` | **覆寫**四組範例的輸出及離線圖庫，先備份手改檔案 |
 | 重建專案介紹 | `npm run overview` | **覆寫** docs/product/overview.pdf |

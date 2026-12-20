@@ -40,7 +40,9 @@ npm run render -- plasma-v2
 
 看到 **Preview** 後，用瀏覽器開啟該行的 HTML 路徑。每次試跑都會在 `drafts/` 建立新資料夾，裡面有預覽、SVG、PNG 和驗證紀錄。原本的圖稿保持不變。接下來可以試[把遮罩改成紫色](GUIDE.md#只改一張圖)。
 
-Python 沒有額外的 pip 套件。[requirements.txt](requirements.txt) 說明 Python 需求。安裝腳本依 [package-lock.json](package-lock.json) 安裝 Node.js 套件並下載指定版本的 [Anatomy](https://github.com/wheresryan22/anatomy)。遇到問題請看[安裝排錯](INSTALL.md#常見問題)。
+已有自己的 kv 或 plasma-v2 場景副本時，用 `npm run render -- --scene drafts/my.json --output drafts/result` 重建到新目錄。
+
+基本流程沒有額外的 Python 套件。[requirements.txt](requirements.txt) 說明 Python 需求。安裝腳本依 [package-lock.json](package-lock.json) 安裝 Node.js 套件並下載指定版本的 [Anatomy](https://github.com/wheresryan22/anatomy)。遇到問題請看[安裝排錯](INSTALL.md#常見問題)。
 
 ## 我想直接使用圖稿
 

@@ -17,7 +17,7 @@
 | [verify.py](../../verify.py) 與 [v2 驗證](../../plasma-v2/verify.py) | 依不同格式核對 SVG、PNG、適用的 PPTX 及稽核紀錄。關閉 Python assert 時拒絕執行。 |
 | [test.sh](../../test.sh) | 逐案呼叫 render.sh --in-place，執行 Python 和 Node 測試並重建與測試離線圖庫。應先備份手改輸出。 |
 
-**新增場景時**，先以 [新題目工具](../../scripts/new_figure.py) 建立草稿。現有的單圖入口只接受四個已知名稱。任意場景加指定輸出目錄的通用 CLI 仍待 SCV-003、007 完成。
+**新增場景時**，先以 [新題目工具](../../scripts/new_figure.py) 建立草稿。[指定場景指令](../../scripts/render_scene.py)只接受 kv、plasma-v2 原生格式。依 sceneId 選本庫 renderer，先建立唯讀投影、驗證輸入，在暫存目錄渲染並檢查，最後寫入新資料夾。其他格式仍需開發對應的轉接器與繪圖程式。
 
 ## 優先解決的相容性問題
 
@@ -38,6 +38,6 @@
 5. **驗證與編輯**　結構 → 科學約束 → 幾何 → 渲染 → 視覺與編輯測試 → 人審。修改時用物件 ID、原值與新值，先預覽連帶影響，在副本重驗再接受。預設最多兩輪自主修補，未通過保留失敗紀錄。
 6. **交付**　每個專案保存需求、知識、資料、繪圖程式、可檢視成品與驗證報告。版本控制由使用者的工作區處理。瀏覽器、CLI 和 Agent 應共用同一份場景。
 
-### 下一個介面實驗 SCV-003
+### 已建立的唯讀介面 SCV-003
 
 從兩個不同格式各選一張圖，建立唯讀 adapter。測試明確的 sceneId、schemaVersion、domain、audience、dataClassification，及物件 id、type、layer、geometry、style、scientificProperties、relationships、provenance、editableProperties。要求拒絕重複 ID、懸空關係與無單位的物理量。先對照 adapter 前後相同的幾何與圖層，再做局部修改。保留原始 Anatomy source。不能以新檔案覆寫既有 JSON 來避開相容性測試。
