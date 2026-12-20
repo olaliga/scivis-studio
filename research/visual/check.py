@@ -53,9 +53,14 @@ def _check(svg):
     x, y, w, h = map(float, svg.attrib['viewBox'].split())
     if not svg.findall(".//*[@id='Labels']/{*}text"):
         issues.append('missing: Labels text')
+    # Most labels have no native ID. Use the layer and its text index as a locator.
+    locations = {text: f'{layer}/text[{index}]'
+                 for layer in ('Labels', 'Detail') if layer in nodes
+                 for index, text in enumerate(nodes[layer].findall('.//{*}text'), 1)}
     for label in svg.findall('.//{*}text'):
         if not (x <= float(label.attrib['x']) < x+w and y <= float(label.attrib['y']) < y+h):
-            issues.append(f'label anchor outside viewBox: {label.text}')
+            locator = label.get('id') or locations.get(label, 'text')
+            issues.append(f'label anchor outside viewBox: {locator} ({label.text})')
     for circle in svg.findall(".//*[@id='window']/{*}circle"):
         cx, cy, r = (float(circle.attrib[k]) for k in ('cx','cy','r'))
         if not (r > 0 and x+r <= cx <= x+w-r and y+r <= cy <= y+h-r):

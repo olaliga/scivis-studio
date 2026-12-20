@@ -27,7 +27,7 @@ class EtchingReview(unittest.TestCase):
         self.svg.find(".//*[@id='Labels']/{*}text").set('x', '-10')
         self.svg.find(".//*[@id='window']/{*}circle").set('cx', '1490')
         self.assertCountEqual(check(self.svg),
-                              ['label anchor outside viewBox: Cl radicals', 'clipped: window'])
+                              ['label anchor outside viewBox: Labels/text[1] (Cl radicals)', 'clipped: window'])
 
     def test_missing_mask(self):
         self.svg.find(".//*[@id='mask-left']").set('id', 'other')
