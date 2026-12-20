@@ -1,10 +1,10 @@
 # SciVis Studio
 
-**讓工程師把技術說明變成能查證、能修改、能再次使用的科學插圖。** 在 Codex 說明要給誰看、要解釋什麼，Agent 便可依本庫流程查證、建立場景、撰寫繪圖程式並驗證。新題目仍需逐案製作。
+**讓工程師把技術說明變成能查證、能修改、能再次使用的科學插圖。** 在 Codex、Claude Code 或 OpenCode 說明要給誰看、要解釋什麼，Agent 便可依本庫流程查證、建立場景、撰寫繪圖程式並驗證。新題目仍需逐案製作。
 
-**[安裝與環境需求](INSTALL.md) · [我有新題目](GUIDE.md#new-figure) · [看圖與下載](gallery/README.md) · [一頁 PDF](docs/product/overview.pdf)**
+**[三種 Agent 快速開始](docs/agents.md) · [安裝與環境需求](INSTALL.md) · [我有新題目](GUIDE.md#new-figure) · [看圖與下載](gallery/README.md) · [一頁 PDF](docs/product/overview.pdf)**
 
-這是開發中的原型。兩個主題共五種圖稿可以直接使用，四種產圖方法仍在研究中。[30 秒介紹與三分鐘展示](docs/product/INTRO.md) · [產品路線圖](ROADMAP.md) · [研究計畫](RESEARCH_ROADMAP.md)
+三個 CLI 已在 Linux 測得可辨識同一份 Skill。跨模型產圖與改圖效果仍待[同題驗證](benchmarks/agents.md)。兩個主題共五種圖稿可以直接使用，四種產圖方法仍在研究中。[30 秒介紹與三分鐘展示](docs/product/INTRO.md) · [產品路線圖](ROADMAP.md) · [研究計畫](RESEARCH_ROADMAP.md)
 
 <table>
 <tr>
@@ -22,7 +22,7 @@
 | 我想做的事 | 需要的工具 | 第一步 |
 |---|---|---|
 | 直接拿圖、改投影片 | 瀏覽器，編輯時另選 Inkscape 或 PowerPoint | [挑選現有圖稿](#我想直接使用圖稿) |
-| 用自己的題目請 AI 畫圖 | 能讀取專案的 Codex 工作區 | [複製需求到對話](GUIDE.md#new-figure) |
+| 用自己的題目請 AI 畫圖 | Codex、Claude Code 或 OpenCode 擇一 | [啟動指令與第一個提示](docs/agents.md) |
 | 在電腦看互動圖庫、建立需求草稿 | Python 3.9 以上，僅用標準庫 | [Python 快速試用](INSTALL.md#python) |
 | 修改場景、重新產生圖檔 | Bash、Git、Python、Node.js、npm、Chromium 或 Chrome | [完整安裝清單](INSTALL.md#tools) |
 

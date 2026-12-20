@@ -1,12 +1,12 @@
 # SciVis Studio 產品路線圖
 
-[對外介紹](docs/product/INTRO.md) · [研究路線圖與四種方法](RESEARCH_ROADMAP.md)
+[三種 Agent 快速開始](docs/agents.md) · [對外介紹](docs/product/INTRO.md) · [研究路線圖與四種方法](RESEARCH_ROADMAP.md)
 
 ## 現在能做什麼
 
 | 已交付 | 可試用，尚待驗收 | 仍在規劃 |
 |---|---|---|
-| 原始 Anatomy 固定版本、四組重建流程、兩主題五種圖稿、SVG 與 PNG、部分 PPTX 原生標註 | Codex 新題目、指定物件修改、手機下載。新題目仍需 Agent 寫繪圖程式 | 通用場景與元件庫、網頁編輯、模擬引擎、論文與草圖自動匯入 |
+| 原始 Anatomy 固定版本、四組重建流程、兩主題五種圖稿、SVG 與 PNG、部分 PPTX 原生標註 | 三種 Agent 的新題目流程、指定物件修改、手機下載。新題目仍需 Agent 寫繪圖程式 | 通用場景與元件庫、網頁編輯、模擬引擎、論文與草圖自動匯入 |
 
 ## v0.1 開發順序
 

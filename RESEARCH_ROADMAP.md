@@ -40,4 +40,8 @@
 | Rendering & Graphics | 原始 Phase 1、6 與進階工具。哪種輸出適合哪種圖？ | 資料流比較 Graphviz / ELK.js，曲線比較 Matplotlib / Plotly，海報檢查向量 PDF 與中英字型。需旋轉或動畫時才比較 Three.js、VTK.js、Blender、GLB 與 HTML 觸控播放。核對比例、標註、檔案大小及手機效能。 | v0.2–0.5 |
 | Agent Harness & Evaluation | 原始 Phase 7 與競品評測。流程是否降低總工時？ | SCV-013、018、022。先固定單 Agent、Skills、檢查與重試紀錄，再測 MCP、論文與草圖輸入。只有實際瓶頸才比較多 Agent。取得合法使用條件後，以同題測 BioRender、SciFig、FigureLabs 與 Anatomy，記錄到接受的時間及費用。尚無競品排名。 | v0.1、v0.5 |
 
+## 跨 Agent 評測 · SCV-024
+
+[Codex、Claude Code、OpenCode 共用試驗](benchmarks/agents.md)先測 Skill 探索，再用同一個 KV Cache 案例驗證重建與局部修改，最後交叉比較 A/B/C/D。客戶端、模型、繪圖方法分開記錄。目前三個 CLI 已通過探索，尚無模型品質結論。
+
 **需求觸發的進階工具**　涉及原子結構再評估 ASE，分子動力學評估 LAMMPS，電子結構評估 Quantum ESPRESSO，網格與有限元素評估 Gmsh、FEniCSx。先指定要表達的物理量、對照資料和誤差容許範圍，再決定是否導入。所有原理示意、數值模擬、實驗量測皆須分開標記。

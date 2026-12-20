@@ -27,3 +27,7 @@
 - 維持四個公開範例目錄、既有直接執行入口與 cache.mjs 匯入相容性，避免搬動圖稿使外部連結失效。兩個主題的投影片標註各自維護，瀏覽器與安裝設定集中於 scripts/。
 - 新的 npm run render 預設在 drafts/ 中建立一次性副本。原本的 bash test.sh 繼續重建現有檔案並做完整驗證。日常試用不必改動 Git 追蹤的圖稿。
 - 上游範例檢查改用系統分配的本機連接埠，且必須讀到非零線端數。自訂 SVG 可能沒有上游線端標記，仍需另行檢查。
+
+## SCV-004 / 024 共用 Skill
+
+維護 .agents/skills/scivis-studio 一份來源。Claude Code 用相對目錄連結並透過 CLAUDE.md 匯入 AGENTS.md。OpenCode 已辨識 .agents/skills，無須再建立第三份設定。CLI 探索用選配的隔離測試，正常套件安裝不需要額外客戶端。探索成功與模型主動選用、出圖、驗收分開報告。

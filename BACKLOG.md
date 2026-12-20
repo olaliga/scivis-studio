@@ -11,7 +11,7 @@
 | SCV-001 產品與開發規範 | 全 / P0 | 完成 | — | [願景](docs/product/PRODUCT_VISION.md)、[PRD](docs/product/PRD.md)、工作清單與 [Agent 規則](AGENTS.md) 可導向下一項 |
 | SCV-002 既有能力盤點 | D / P0 | 完成 | — | [逐檔入口、相容性差異與缺口](docs/engineering/ARCHITECTURE.md) |
 | SCV-003 最小場景格式 | D / P0 | 可開始 | 002 | 版本化 JSON Schema、兩個原始資料 adapter，既有場景回歸，負例含重複 ID、懸空引用、缺單位 |
-| SCV-004 科學插圖 Skill | A / P0 | 進行中 | 005、007、008 | [本庫指令](.agents/skills/scivis-studio/SKILL.md)已建立。待新 Session 驗證發現與啟動、兩個陌生主題、重建與修改 |
+| SCV-004 科學插圖 Skill | A / P0 | 進行中 | 005、007、008 | [三個 CLI 的 Skill 探索](docs/agents.md)通過。待自然語言自動選用、兩個陌生主題、重建與修改 |
 | SCV-005 建立圖稿專案 | A / P0 | 完成 | 001 | [產生器](scripts/new_figure.py)支援自由主題與四題，建立四個規劃檔、拒絕覆寫及非法路徑。[測試](tests/test_drafts.py) |
 | SCV-006 共用元件 | D / P0 | 待整合 | 003 | 至少一個元件跨兩場景重用，提供預設樣式、科學約束、範例、來源與編輯範圍 |
 | SCV-007 統一繪圖指令 | E / P0 | 進行中 | 003 | [單圖入口](scripts/render.sh)可隔離重建四個範例，拒絕未知名稱。待支援指定場景與輸出目錄、驗證未知格式 |
@@ -38,6 +38,7 @@
 | SCV-021 素材來源管理 | D / P1 | 可開始 | 002 | 來源、生成方式、使用範圍、權利狀態與檔案指紋。缺權利資料時攔截公開輸出 |
 | SCV-022 四領域基準 | 全 / P0 | 進行中 | 001 | [固定題目](benchmarks/cases.json)、[計分與淘汰規則](benchmarks/README.md)已建立。待受控 A/B/C/D 比較及人工評分 |
 | SCV-023 圖像轉可編輯物件 | D / P2 | 候選 | 009、021 | 以有原始場景的圖量測還原文字、群組、箭頭關係和人工修正分鐘數，對照直接重建 |
+| SCV-024 跨 Agent 評測 | A / P1 | 進行中 | 004、013、022 | [同題試驗設計](benchmarks/agents.md)與探索檢查完成，待固定條件比較模型交付品質、時間與費用 |
 
 ### 任務交付
 

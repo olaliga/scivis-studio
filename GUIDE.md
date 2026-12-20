@@ -5,9 +5,9 @@
 <a id="new-figure"></a>
 ## 我要畫一個新題目
 
-**直接在有這份 repo 的 Codex 對話中說明需求。** 可以跳過圖庫和下載。圖庫用於挑選參考圖或取得既有成品，按「複製需求」只會把文字放到剪貼簿。
+**在能讀取這份 repo 的 [Codex、Claude Code 或 OpenCode](docs/agents.md) 對話中說明需求。** 可以跳過圖庫和下載。圖庫用於挑選參考圖或取得既有成品，按「複製需求」只會把文字放到剪貼簿。
 
-1. 在 Codex 選擇能讀取 `olaliga/scivis-studio` 的工作區，使用 `feat/bootstrap` 分支或其副本。先確認工作區有 [.agents/skills/scivis-studio/SKILL.md](.agents/skills/scivis-studio/SKILL.md)。可用手機交代，電腦上的指令交給 Agent 執行。
+1. 在所選客戶端開啟能讀取 `olaliga/scivis-studio` 的工作區，使用 `feat/bootstrap` 分支或其副本。先確認工作區有 [.agents/skills/scivis-studio/SKILL.md](.agents/skills/scivis-studio/SKILL.md)。可用手機交代，電腦上的指令交給 Agent 執行。
 2. 貼上下面這段話。換掉主題、讀者和他需要看懂的重點即可。
 
 > 請依照 .agents/skills/scivis-studio/SKILL.md，給剛學 ResNet 的工程師畫一張繁中圖。用兩個 2 × 2 的矩陣說明殘差連接，讓讀者能指出哪一路保留原輸入，並算出相加後的左上角。請查證原論文，畫到我能在手機看到 PNG，並交付可編輯 SVG、原始場景、繪圖程式和驗證結果。先留在工作區，不公開、不付費。
@@ -36,7 +36,7 @@
 
 ## 用 Codex 改圖
 
-在 Codex 開啟包含本專案的工作區，確認可讀取 feat/bootstrap 分支，再貼上以下需求。只要查看結果，不需要原始儲存庫的寫入權限。
+以下以 Codex 為例，[Claude Code 和 OpenCode](docs/agents.md) 也可以使用同一份需求。開啟包含本專案的工作區，確認可讀取 feat/bootstrap 分支，再貼上以下需求。只要查看結果，不需要原始儲存庫的寫入權限。
 
 > 請以 olaliga/scivis-studio 的 feat/bootstrap 為基準，在暫存副本把 plasma-v2/scene.json 的 palette.mask 改成 ["#e5dcff","#a690ea","#574297"]。只改遮罩配色，保留粒子、文字和構圖。重建 v2 並驗證，給我修改前後的 PNG 和新版 SVG。先不要推送到 GitHub。
 
@@ -95,7 +95,7 @@ npm test && echo "全部自動測試通過"
 
 > 請讀取 .agents/skills/scivis-studio/SKILL.md。幫我為工程師畫一張說明殘差連接的圖。標示兩條路徑及可以相加的形狀條件。先建草稿並查證，再製作可編輯 SVG、PNG、原始場景和檢查紀錄。只在本機工作，不付費、不推送。
 
-[Skill 初稿](.agents/skills/scivis-studio/SKILL.md) 提供本庫工作流程。不同客戶端是否能自動發現 Skill 仍待實測，直接指定檔案即可請 Agent 閱讀。不使用 Agent 時也能用下列指令啟動同一份規劃。
+[Skill 初稿](.agents/skills/scivis-studio/SKILL.md) 提供本庫工作流程。[三個 CLI 已測得能辨識 Skill](docs/agents.md)，模型是否主動選用仍待實測。也可以明確要求 Agent 閱讀檔案。不使用 Agent 時也能用下列指令啟動同一份規劃。
 
 ```bash
 python3 scripts/new_figure.py residual-01 --brief "說明殘差連接的兩條路徑與相加條件" --audience engineering

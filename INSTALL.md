@@ -2,7 +2,7 @@
 
 [回首頁](README.md) · [看圖與下載](gallery/README.md) · [用自己的題目](GUIDE.md#new-figure) · [專案結構](docs/engineering/ARCHITECTURE.md)
 
-先選一件你想完成的事。**所有路徑都不需要 API Key，也不用執行 pip install。**
+先選一件你想完成的事。**本機腳本無須 API Key 或 pip install。另行使用模型時，登入與費用依供應商而定。**
 
 | 目標 | 需要準備 | 成功時會看到 |
 |---|---|---|
@@ -10,7 +10,7 @@
 | 自己組裝圖庫或建立新題目草稿 | 專案檔案、Python 3.9 以上 | [可離線開啟的圖庫或規劃文件](#python) |
 | 依場景重建插圖、跑驗證 | [完整環境](#tools) | [自己產生的預覽、圖檔與檢查紀錄](#first-render) |
 
-要用自然語言畫**全新題目**，可直接把[這段需求](GUIDE.md#new-figure)交給有此專案的 Codex，讓 Agent 在工作區完成安裝與繪圖。下方的重建指令只處理已實作的範例。
+要用自然語言畫**全新題目**，請選用 [Codex、Claude Code 或 OpenCode](docs/agents.md)。建議用 Git clone 保留 Claude Code 的目錄連結。下方的重建指令只處理已實作的範例。
 
 ## 取得開發版
 
