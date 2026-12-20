@@ -1,5 +1,7 @@
 # 四領域共用評測
 
+[建立四組試驗紀錄](trials/README.md) · [蝕刻試驗 01 結果](../docs/research/ETCHING_01.md)
+
 [跨 Agent 評測](agents.md)沿用以下案例與門檻，另記客戶端及模型差異。
 
 讀取 [cases.json](cases.json) 的 brief、question、mustShow、edit、source，記錄 Git revision 後凍結。每個比較組共用同一份技術事實、使用者意圖、工程受眾、可見元素及尺寸要求。改需求時建立新一輪，保留失敗樣本。用 `python3 scripts/new_figure.py trial-01 --case etching` 建立試驗草稿。
