@@ -89,7 +89,7 @@ npm run render -- --scene drafts/purple.json --output drafts/purple-01
 npm run render -- --scene drafts/kv.json --output drafts/kv-purple
 ```
 
-查看 `validation.json` 裡的 `rebuild`。與目前工作區模板相比，應只改變兩個已映射物件 `1-K3` 和 `1-V3`。Decode 圓點、標題及圖例也會沿用這個共用色。未映射的文字和圖形不在物件清單內。輸出的 `scene.json` 原樣保留，`source` 為原始參照，範例知識說明另存為同目錄的 `knowledge.md`。
+查看 `validation.json` 裡的 `rebuild`。與目前工作區模板相比，應只改變兩個已映射物件 `1-K3` 和 `1-V3`。Decode 圓點、標題及圖例也會沿用這個共用色。`changedMappedIds` 列出場景投影的變更。`changedSvgIds` 另與工作區的 figure.svg 比較具名元素，包括標註和共用漸層。移除模板 SVG 時這一欄為 null。輸出的 `scene.json` 原樣保留，`source` 為原始參照，範例知識說明另存為同目錄的 `knowledge.md`。
 
 **支援範圍**　使用 `--scene` 時僅接受兩種原生格式 kv 和 plasma-v2。固定三個提示位置與六個離子。若更動相機、幾何或文字，必須另行核對落點、引線與科學敘述。預設包含 SVG、PNG、HTML，kv 另有部分物件可編輯的 PPTX，plasma-v2 另附透明素材。選擇格式只篩選最後交付檔案，驗證仍在暫存區執行完整重建。需要舊範例仍可用 `npm run render -- plasma` 或 `npm run render -- executive`。
 

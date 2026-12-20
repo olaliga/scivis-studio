@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts.render_scene import ROOT, build, exports, inspect_scene
+from scripts.render_scene import ROOT, build, exports, inspect_scene, svg_changes
 
 
 def load(name):
@@ -51,3 +51,10 @@ class RebuildTests(unittest.TestCase):
                 build(source, output, None)
             self.assertFalse(output.exists())
             self.assertEqual(source.read_text(), '{"sceneId":"unsupported"}')
+
+    def test_accent_changes_include_legend_and_decode_labels(self):
+        from io import BytesIO
+        svg = (ROOT/'kv/figure.svg').read_bytes()
+        edited = svg.replace(b'#C95720', b'#7A43D6')
+        self.assertEqual(svg_changes(BytesIO(svg), BytesIO(edited)),
+                         ['1-K3', '1-V3', 'mark-13', 'text-14', 'text-35'])

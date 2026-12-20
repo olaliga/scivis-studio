@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from xml.etree import ElementTree as ET
 
 from scripts.scene_graph import ROOT, adapt, validate
 
@@ -64,6 +65,26 @@ def exports(name, formats):
     return [file for fmt in selected for file in choices[fmt]]
 
 
+def svg_changes(before, after):
+    """Report edits to named elements without attributing a child edit to every layer."""
+    def index(file):
+        result = {}
+
+        def visit(node):
+            key = node.get('id')
+            content = (node.tag, sorted(node.items()), node.text, [visit(c) for c in node])
+            if key:
+                result[key] = content
+                return key
+            return content
+
+        visit(ET.parse(file).getroot())
+        return result
+
+    a, b = index(before), index(after)
+    return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
+
+
 def build(source, output, formats):
     if output.exists() or output.is_symlink():
         raise ValueError(f'output already exists: {output}. Choose a new directory.')
@@ -84,6 +105,8 @@ def build(source, output, formats):
             subprocess.run([sys.executable, 'research/visual/check.py', str(stage/'figure.svg')],
                            cwd=ROOT, check=True)
         report = json.loads((stage/'validation.json').read_bytes())
+        base = ROOT/name/'figure.svg'
+        info['changedSvgIds'] = svg_changes(base, stage/'figure.svg') if base.is_file() else None
         report['rebuild'] = dict(info, inputSha256=sha256(raw).hexdigest(), exported=files,
                                  reference='knowledge.md', scientificReview='Not Tested')
         (stage/'validation.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
@@ -94,6 +117,8 @@ def build(source, output, formats):
         shutil.copyfile(ROOT/('kv' if kv else 'plasma')/'knowledge.md', output/'knowledge.md')
     print('Exported:', output, ', '.join(files))
     print('Changed mapped IDs vs template:', ', '.join(info['changedMappedIds']) or 'none')
+    if info['changedSvgIds']:
+        print('Changed SVG IDs vs template:', ', '.join(info['changedSvgIds']))
     print('Check fixed labels, layout and scientific claims before using this figure.')
 
 
@@ -105,7 +130,7 @@ def main():
     args = parser.parse_args()
     try:
         build(args.scene, args.output, args.format)
-    except (ValueError, KeyError, TypeError, AttributeError, OverflowError, OSError,
+    except (ET.ParseError, ValueError, KeyError, TypeError, AttributeError, OverflowError, OSError,
             subprocess.CalledProcessError) as exc:
         parser.error(f'{args.scene}: {exc}')
 
