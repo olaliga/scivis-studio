@@ -1,6 +1,6 @@
 # 四領域共用評測
 
-[建立四組試驗紀錄](trials/README.md) · [蝕刻試驗 01 結果](../docs/research/ETCHING_01.md)
+[建立四組試驗紀錄](trials/README.md) · [蝕刻試驗 01 結果](../docs/research/ETCHING_01.md) · [KV Cache 試驗 01 結果](../docs/research/KV_01.md)
 
 [跨 Agent 評測](agents.md)沿用以下案例與門檻，另記客戶端及模型差異。
 
