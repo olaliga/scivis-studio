@@ -1,0 +1,3 @@
+# Optional CPU research environment. Verified on Linux x86_64 / CPython 3.12.
+ViennaPS==4.7.0
+ViennaLS==5.10.0

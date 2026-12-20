@@ -1,0 +1,73 @@
+{
+  "source": {
+    "status": "Passed",
+    "dataClassification": "numerical-simulation",
+    "repository": "https://github.com/ViennaTools/ViennaPS",
+    "revision": "f65c1dce102cf4c92769f3bf8a22fb1f6d933abe",
+    "inputs": {
+      "trenchDeposition.py": "e65797e5bc461a3ef421a408a7a62d9440e8bd3e76ac61fdbeda1e2c329e95e2",
+      "config.txt": "4ca3385724832c4ceed4abeb2f52a031c5774b58924f72d5a77bdacd53edf8c4"
+    },
+    "versions": {
+      "ViennaPS": "4.7.0",
+      "ViennaLS": "5.10.0"
+    },
+    "python": "3.12.14",
+    "platform": "linux",
+    "arguments": [
+      "-I",
+      "trenchDeposition.py",
+      "-D",
+      "2",
+      "config.txt"
+    ],
+    "ompThreads": 2,
+    "randomSeed": null,
+    "model": "SingleParticleProcess",
+    "units": "unspecified model units",
+    "boundaries": [
+      "reflective",
+      "infinite"
+    ],
+    "expertReview": "Not Tested",
+    "hulls": {
+      "initial.vtp": "ea4e25fdcb6c088341265a207904387e7139166b586c14e9e39ef38605fef33c",
+      "final.vtp": "ac59fc5253ce119c568ea236c9fc2e2b75539119d76c2d9ac115c658852527e7"
+    },
+    "elapsedSeconds": 6.344,
+    "maxChildRssKiB": 46080
+  },
+  "vtk": "9.3.1",
+  "frames": {
+    "initial": {
+      "points": 111,
+      "lines": 111,
+      "ringsByMaterial": {
+        "Si": 1
+      }
+    },
+    "final": {
+      "points": 240,
+      "lines": 241,
+      "ringsByMaterial": {
+        "Si": 1,
+        "SiO2": 2
+      }
+    }
+  },
+  "maxVertexErrorModelUnits": 0,
+  "svgSha256": "feab1ad4468c3c58159aa9a4104528fce5aa2b41b444904e918797839d922eb6",
+  "firstDirectRun": {
+    "hulls": {
+      "final.vtp": "289f004eeb4a9d1ccd04dfb28057a06bea1d563e36f5df013b6bae8cfe222d95",
+      "initial.vtp": "ea4e25fdcb6c088341265a207904387e7139166b586c14e9e39ef38605fef33c"
+    },
+    "elapsedSeconds": 11.326,
+    "maxChildRssKiB": 50844
+  },
+  "limits": [
+    "Single model parameter setting",
+    "Seed unspecified by the official example",
+    "Not experimentally validated"
+  ]
+}

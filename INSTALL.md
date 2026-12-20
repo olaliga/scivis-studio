@@ -104,3 +104,7 @@ npm run render -- plasma-v2
 | 不知道如何畫新題目 | 目前只有表中四個範例支援重建。可參考[新題目工作流程](GUIDE.md#new-figure)，請 Agent 撰寫該題的場景與繪圖程式。 |
 
 需要求助時，請附作業系統、doctor 的輸出、失敗指令和第一段錯誤。分享前移除私人路徑、金鑰與內部資料。
+
+## 選用的 ViennaPS 研究流程
+
+要從 CPU 模擬建立溝槽截面，請依[獨立安裝與轉檔說明](engines/viennaps/README.md)執行。一般重建不會下載 ViennaPS、ViennaLS 或 VTK。
