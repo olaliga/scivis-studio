@@ -2,9 +2,25 @@
 
 [回首頁](README.md) · [電漿蝕刻圖解](plasma-v2/figure.png) · [無標註素材](plasma-v2/art.png)
 
+<a id="new-figure"></a>
+## 我要畫一個新題目
+
+**直接在有這份 repo 的 Codex 對話中說明需求。** 可以跳過圖庫和下載。圖庫用於挑選參考圖或取得既有成品，按「複製需求」只會把文字放到剪貼簿。
+
+1. 在 Codex 選擇能讀取 `olaliga/scivis-studio` 的工作區，使用 `feat/bootstrap` 分支或其副本。先確認工作區有 [.agents/skills/scivis-studio/SKILL.md](.agents/skills/scivis-studio/SKILL.md)。可用手機交代，電腦上的指令交給 Agent 執行。
+2. 貼上下面這段話。換掉主題、讀者和他需要看懂的重點即可。
+
+> 請依照 .agents/skills/scivis-studio/SKILL.md，給剛學 ResNet 的工程師畫一張繁中圖。用兩個 2 × 2 的矩陣說明殘差連接，讓讀者能指出哪一路保留原輸入，並算出相加後的左上角。請查證原論文，畫到我能在手機看到 PNG，並交付可編輯 SVG、原始場景、繪圖程式和驗證結果。先留在工作區，不公開、不付費。
+
+3. 打開回傳的預覽圖。對照右邊捷徑和原始輸入，再手算左上角。如果只拿到 `brief.md` 等四份規劃檔，代表只完成建檔。**新題目需要 Agent 依內容補寫場景、繪圖程式和測試**。這一步尚無通用的一鍵產圖指令。
+4. 在同一個對話接著說「只將捷徑箭頭改成紫色，保留文字、矩陣和其他箭頭。給我前後對照並檢查差異。」確認這個改動符合你的需求。
+5. 需要帶走時，請 Agent 打包整份圖稿專案。PNG 適合看圖，SVG 適合手動修改，原始場景和程式留給下次重建。`drafts/` 預設不進 Git，換工作區前請保存 ZIP，或指定有權寫入的位置另存版本。
+
+[想查實際建檔指令](#在手機交代一個新題目) · [只想修改現有圖稿](#用-codex-改圖)
+
 ## 用 iPhone 試看
 
-1. 用 Safari 開啟上方的電漿蝕刻圖解。放大看右上角的 Si–Cl 表面反應，再沿著藍色箭頭找溝槽底部的離子落點。
+1. 用 Safari 打開[手機圖庫](gallery/README.md)，直接往下滑看五張圖。點選第一張電漿蝕刻圖解。放大看右上角的 Si–Cl 表面反應，再沿著藍色箭頭找溝槽底部的離子落點。
 2. 開啟無標註素材。應該只剩剖面、粒子與箭頭。長按圖片儲存，放到深色投影片上，四周應露出投影片底色。若 GitHub 頁面沒有儲存選項，請先點檔案選單的 **Download raw file** 取得原檔。
 3. 想測試不同受眾的版本，對照 [KV Cache 工程版](kv/figure.png) 和 [主管版](executive/figure.png)。兩張都保留三組舊資料並新增一組橙色資料。工程版另列出 K、V 各自的張量形狀。
 
@@ -110,6 +126,12 @@ python scripts/new_figure.py run-02 --case kv-cache
 python scripts/new_figure.py run-03 --case convolution
 python scripts/new_figure.py run-04 --case adsorption
 ```
+
+### 互動圖庫與 ZIP 下載
+
+手機可以直接開啟 [GitHub 圖庫](gallery/README.md)。如果已有自己的 Cloud 預覽連結，登入同一帳號並在瀏覽器開啟該連結，點右上角「下載圖庫 ZIP」。在 iPhone「檔案」點 ZIP 解壓縮，進入各資料夾開啟 PNG。解壓縮的 HTML 適合在桌面瀏覽器開啟。
+
+想在自己的電腦試用相同的下載功能，執行 `python gallery/serve.py` 後開啟 http://127.0.0.1:3000/ 。此網址只在執行指令的裝置上可用。按 Ctrl+C 關閉。服務預設只接受本機連線，沒有提供帳號驗證。啟動時載入範例，更新圖稿後請重啟。完成開發環境安裝後可另開終端機執行 `node gallery/test.mjs --preview` 測試。
 
 ### 離線圖庫
 

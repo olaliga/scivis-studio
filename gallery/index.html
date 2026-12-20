@@ -2,12 +2,14 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
 <title>SciVis Studio · 科學插圖庫</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:28px 4vw 55px;max-width:1420px;background:#f3f6f7;color:#142e44;font:16px/1.6 system-ui,sans-serif}
 header,.row,nav,#formats,#views{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 header{justify-content:space-between;border-bottom:1px solid #cad7de;padding-bottom:20px;margin-bottom:26px;font-weight:700;font-size:21px}
+.start{font-size:14px;margin:0 0 16px;color:#425f70}.start a{border:0;background:none;font-size:inherit;padding:0;text-decoration:underline;text-underline-offset:3px;color:#006b68}
+header small a{display:inline-block;font-size:14px;padding:10px 12px}
 header span{display:flex;align-items:center;gap:10px}small,.meta{font-size:13px;color:#536d7b}
 main{display:grid;grid-template-columns: minmax(0,1.95fr) minmax(320px,1fr);gap:30px;margin-top:22px}
 button,a{color:#224256;background:#fff;text-decoration:none;font:inherit;font-size:15px;font-weight:600;padding:10px 15px;border:1px solid #cddae0;border-radius:9px;cursor:pointer}
@@ -32,6 +34,8 @@ nav button{font-size:14px;padding:9px 8px;justify-content:center;gap:4px}#pictur
 #views button{font-size:13px}figcaption{font-size:13px;padding:10px 12px}#draft{padding:15px}}
 </style>
 <header><span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><path fill="#123947" d="M1 21l16-8 16 8-16 9Z"/><path fill="#159293" d="M1 14l16-8 16 8-16 9Z"/><path fill="#8cdcd0" d="M1 7l16-7 16 7-16 8Z"/></svg>SciVis Studio</span><small>科學插圖庫 · 離線版</small></header>
+<noscript><style>main,nav{display:none}</style><p>此預覽未執行 JavaScript，可直接瀏覽以下靜態圖庫。</p><a href="https://github.com/olaliga/scivis-studio/tree/feat/bootstrap/gallery#readme">查看五張圖稿</a></noscript>
+<p class="start">有自己的題目？<a href="https://github.com/olaliga/scivis-studio/blob/feat/bootstrap/GUIDE.md#new-figure" target="_blank" rel="noopener noreferrer">看如何交給 Codex 繪製 ↗</a></p>
 <nav aria-label="主題"></nav>
 <main>
 <figure>
@@ -99,7 +103,8 @@ function show(topicIndex,viewIndex=0){
     $('img').alt=topic.title+' · '+view.label
     $('figcaption').textContent='原理示意 · '+view.label+' · 未完成領域專家審查'
     for(const [ext,data] of Object.entries(view.files)){
-      $('#formats').append(link('↓ '+ext.toUpperCase(),data,view.stem.replace('/','-')+'.'+ext))
+      const url=data.startsWith('/assets/') ? data.replace('/assets/', '/download/') : data
+      $('#formats').append(link('↓ '+ext.toUpperCase(),url,view.stem.replace('/','-')+'.'+ext))
     }
     $('#scope').textContent=view.files.pptx?'PPTX 可編輯文字、線條與圓點，立體結構為點陣圖。':'SVG 可分層編輯。PNG 為點陣圖。'
     const path='https://github.com/olaliga/scivis-studio/tree/feat/bootstrap/'+view.stem.split('/')[0]

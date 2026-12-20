@@ -12,3 +12,7 @@
 - SCV-014/019 · Study the paper and public sources independently. Keep image generation optional, numeric content deterministic and third-party rights subject to review. See docs/research/PAPERBANANA.md.
 - SCV-020 · Keep SVG as default. The shadow-only feasibility probe preserved non-shadow nodes but increased size about fourfold. See docs/research/PILOT.md.
 - SCV-010 · Build the offline gallery from existing repository assets. No hosted site or server. Avoid committing duplicate binary payloads. Reference links need a network connection.
+
+## SCV-010 手機檢視
+
+工作區檔案連結在手機上取用失敗，iOS 檔案預覽也未必能執行離線 HTML。保留單檔下載，新增 GitHub 靜態圖庫和可選的本機 HTTP 預覽。預覽只提供明列的範例，ZIP 包含直接可看的 PNG。服務預設綁定 loopback，無帳號驗證，不對外部署。個人 Cloud 預覽網址與草稿不進 Git。新題目交由能讀取專案的 Agent 執行，圖庫不送出任務。

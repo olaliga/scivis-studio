@@ -31,3 +31,10 @@
 - SCV-014、020　[研究上游與授權](docs/research/PAPERBANANA.md)，記錄[一張生成式草稿及陰影替換](docs/research/PILOT.md)。純點陣稿未通過獨立物件編輯要求，沒有發布該圖或部署網站。
 - Passed　隔離副本沿用已安裝的固定 Anatomy 與 Node 相依套件執行 bash test.sh，舊四組輸出、七個 Python 測試、390/1280 px 圖庫、下載內容比對通過。已檢視圖稿及圖庫截圖。獨立執行 node research/hybrid.mjs，六個落點中心均位於可見底部。
 - Not Tested　新使用者五分鐘指標、全新 Session 自動發現 Skill、兩題端到端生成、實機 iPhone、桌面編輯軟體和領域專家驗收。尚無完整 A/B/C/D 比較。
+
+## SCV-010 / SCV-013 手機流程
+
+- Failed　使用者回報先前工作區下載連結及手機檢視不可用，舊入口也沒有清楚區分圖庫和新題目。
+- 新增[靜態圖庫](gallery/README.md)、[新題目教學](GUIDE.md#new-figure)與可選的本機 HTTP 下載。新圖的場景、繪圖程式及驗證由 Agent 依題目編寫。
+- Passed　隔離副本 bash test.sh 通過，檢視四組圖稿和離線圖庫。啟動 python gallery/serve.py 後用 node gallery/test.mjs --preview 測試 Chromium 觸控，320、390、430 px 下五種檢視、13 份單檔下載與原檔比對通過。另解壓瀏覽器下載的 ZIP，五張 PNG 和離線 HTML 均與來源一致。
+- Not Tested　實機 iPhone Safari、首次使用者計時、兩份獨立陌生案例及人工驗收。下一步 SCV-013 請首次使用者自行提出題目、找到入口、檢閱及修改一處。架構工作仍按 SCV-003 進行。

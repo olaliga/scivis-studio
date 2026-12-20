@@ -2,7 +2,7 @@
 
 SciVis Studio 是一套給工程師、研究人員與技術講者使用的**科學插圖範例與繪圖工具**。目前收錄半導體電漿蝕刻與 LLM KV Cache 兩個主題。每張圖都附有場景參數、繪圖程式和驗證紀錄，方便讀者從現成圖稿開始，調整成適合自己受眾的版本。
 
-**[下載與編輯圖稿](GUIDE.md#下載與手動編輯) · [在電腦上重建](GUIDE.md#電腦安裝與測試) · [用 Codex 修改](GUIDE.md#用-codex-改圖)**
+**[我有新題目，怎麼開始？](GUIDE.md#new-figure) · [手機圖庫](gallery/README.md) · [下載與編輯圖稿](GUIDE.md#下載與手動編輯) · [在電腦上重建](GUIDE.md#電腦安裝與測試) · [用 Codex 修改](GUIDE.md#用-codex-改圖)**
 
 <table>
 <tr>
