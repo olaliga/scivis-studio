@@ -4,7 +4,7 @@
 
 **[三種 Agent 快速開始](docs/agents.md) · [安裝與環境需求](INSTALL.md) · [我有新題目](GUIDE.md#new-figure) · [看圖與下載](gallery/README.md) · [一頁 PDF](docs/product/overview.pdf)**
 
-三個 CLI 已在 Linux 測得可辨識同一份 Skill。跨模型產圖與改圖效果仍待[同題驗證](benchmarks/agents.md)。兩個主題共五種圖稿可以直接使用，四種產圖方法仍在研究中。[30 秒介紹與三分鐘展示](docs/product/INTRO.md) · [產品路線圖](ROADMAP.md) · [研究計畫](RESEARCH_ROADMAP.md) · [四種方法首次試跑](docs/research/ETCHING_01.md)
+三個 CLI 已在 Linux 測得可辨識同一份 Skill。跨模型產圖與改圖效果仍待[同題驗證](benchmarks/agents.md)。兩個主題共五種圖稿可以直接使用，四種產圖方法仍在研究中。[30 秒介紹與三分鐘展示](docs/product/INTRO.md) · [產品路線圖](ROADMAP.md) · [研究計畫](RESEARCH_ROADMAP.md) · [蝕刻四法](docs/research/ETCHING_01.md) · [KV 四法](docs/research/KV_01.md)
 
 <table>
 <tr>
@@ -43,6 +43,8 @@ npm run render -- plasma-v2
 已有自己的 kv 或 plasma-v2 場景副本時，用 `npm run render -- --scene drafts/my.json --output drafts/result` 重建到新目錄。
 
 基本流程沒有額外的 Python 套件。[requirements.txt](requirements.txt) 說明 Python 需求。安裝腳本依 [package-lock.json](package-lock.json) 安裝 Node.js 套件並下載指定版本的 [Anatomy](https://github.com/wheresryan22/anatomy)。遇到問題請看[安裝排錯](INSTALL.md#常見問題)。
+
+**選用研究案例**　[用 ViennaPS 官方 2D 模擬建立可編輯的 Si／SiO₂ 截面](engines/viennaps/README.md)。只想使用基本繪圖功能可以略過。
 
 ## 我想直接使用圖稿
 
