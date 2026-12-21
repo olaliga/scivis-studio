@@ -1,0 +1,16 @@
+{
+  "unchangedOutsideShadow": true,
+  "textElements": 10,
+  "rgbaAbsoluteError": 38790,
+  "errorWithoutShadow": 3935217,
+  "source": "plasma-v2/figure.svg",
+  "raster": "Shadow only, Chromium screenshot",
+  "viewport": [
+    1500,
+    1130
+  ],
+  "visibleImpactCenters": 6,
+  "chromium": "156.0.8078.79",
+  "vectorBytes": 26619,
+  "hybridBytes": 108225
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "etching",
+    "domain": "Semiconductor",
+    "title": "電漿蝕刻",
+    "question": "哪裡會被蝕刻？離子與中性粒子各自扮演什麼角色？",
+    "brief": "Draw an original engineering illustration of ion-assisted chlorine etching of silicon. White landscape 4:3 field, one large isometric silicon cutaway with a recessed exposed floor between two mask strips, and one small magnified surface detail. No slide title or paragraphs. Teal mask, slate Si, blue Ar⁺ with nearly vertical downward arrows landing on the exposed floor, orange neutral Cl arriving from varied angles, violet symbolic ejected product moving away. Show Si–Cl surface sites in the inset, no invented product stoichiometry. Short precise English labels with leaders. Include Conceptual · Not to scale. No numbers, rate curves or measured data.",
+    "mustShow": ["Si 基底連續，遮罩位於兩側頂部，開口通往凹槽底面", "正離子淨方向朝表面，中性 Cl 無正電標記，產物離開表面", "放大區對應裸露 Si，示意 Si–Cl 鍵，不指定產物化學式"],
+    "edit": "只把兩條遮罩的共用配色改成紫色，其他幾何、標註與粒子保持不動。",
+    "source": "https://www.osti.gov/biblio/3001885",
+    "knowledge": "plasma/knowledge.md",
+    "baseline": "plasma-v2"
+  },
+  {
+    "id": "kv-cache",
+    "domain": "AI",
+    "title": "LLM KV Cache",
+    "question": "解碼時哪一部分需要重算？",
+    "brief": "For engineers, compare prefill and the first decode step in one full causal self-attention layer. Dynamic K and V caches, B=1, H=8, prompt length 3, head dimension 64. Show sampling of token 4, then appending its new K and V while reusing prior pairs. Label both tensor shapes in B,H,T,D order. No measured speedup.",
+    "mustShow": ["Prefill 的最後位置預測第 4 個 token，下一步才處理它", "K、V 各自由 [1,8,3,64] 變成 [1,8,4,64]，不快取 Q", "舊三對重用，新 query 可注意包含自己在內的四個位置"],
+    "edit": "只把工程版表示新增 K/V 的共用顏色改成紫色，保留三對舊資料及張量形狀。",
+    "source": "https://huggingface.co/docs/transformers/cache_explanation",
+    "knowledge": "kv/knowledge.md",
+    "baseline": "kv"
+  },
+  {
+    "id": "convolution",
+    "domain": "ML",
+    "title": "CNN 卷積",
+    "question": "輸出左上角的值從哪裡來？",
+    "brief": "Explain one PyTorch Conv2d cross-correlation for engineers. One 5×5 input channel filled row-major with 1 to 25. One unflipped 3×3 kernel [[1,0,-1],[1,0,-1],[1,0,-1]], stride 2, padding 0, dilation 1, no bias. Highlight exactly the top-left window and its output cell. Show shape and arithmetic. Illustrative inputs only.",
+    "mustShow": ["輸出為 2×2", "第一個視窗取 1–3、6–8、11–13，第一格為 −6", "核不翻轉，相鄰視窗起點相隔兩格"],
+    "edit": "只把第一個視窗的框線改成紫色，矩陣、數值和其他顏色不變。",
+    "source": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.Conv2d.html",
+    "baseline": null
+  },
+  {
+    "id": "adsorption",
+    "domain": "Chemistry",
+    "title": "表面吸附",
+    "question": "吸附分子與氣相分子，哪些計入覆蓋率？",
+    "brief": "Draw a conceptual molecular adsorption snapshot for engineers. Eight equivalent surface sites in one row. Intact generic M occupies sites 2, 4 and 7, one molecule per occupied site. Two more M are in the gas phase. Label vacant and occupied sites and the fractional coverage. No dissociation, multilayer, kinetics, pressure or equilibrium claims.",
+    "mustShow": ["三個表面分子，五個空位，兩個氣相分子", "標註 θ = 3/8，分母是位點數，氣相不計入分子或分母", "M 是抽象符號，單層、單一位點、無解離"],
+    "edit": "只移動左側一個氣相 M，覆蓋率及所有吸附位置不變。",
+    "source": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Surface_Science_(Nix)/03%3A_The_Langmuir_Isotherm/3.02%3A_Langmuir_Isotherm_-_derivation_from_equilibrium_considerations",
+    "baseline": null
+  }
+]

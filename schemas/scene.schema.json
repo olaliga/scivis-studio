@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SciVis read-only example projection 0.1.0",
+  "description": "Structural contract. scripts/scene_graph.py additionally checks references, unique IDs and exact agreement with the preserved native payload.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sceneId", "audience", "domain", "dataClassification", "objects", "native"],
+  "properties": {
+    "schemaVersion": {"const": "0.1.0"},
+    "sceneId": {"enum": ["plasma-v2", "kv"]},
+    "domain": {"$ref": "#/$defs/domain"},
+    "audience": {"const": "engineering"},
+    "dataClassification": {"const": "conceptual"},
+    "native": {"type": "object", "required": ["sceneId", "camera", "palette"]},
+    "objects": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}}
+  },
+  "$defs": {
+    "domain": {"enum": ["semiconductor", "ai"]},
+    "vector": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "domain", "layer", "geometry", "style", "scientificProperties", "relationships", "provenance", "editableProperties"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"enum": ["slab", "impact", "cache-slot"]},
+        "domain": {"$ref": "#/$defs/domain"},
+        "layer": {"enum": ["Materials", "Flux", "Solids"]},
+        "provenance": {"enum": ["plasma-v2/scene.json", "kv/scene.json"]},
+        "editableProperties": {"const": []},
+        "scientificProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "material": {"enum": ["silicon", "mask"]},
+            "species": {"const": "Ar+"},
+            "tensor": {"enum": ["K", "V"]},
+            "tokenIndex": {"type": "integer", "minimum": 0},
+            "cacheShape": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 1}}
+          },
+          "oneOf": [
+            {"required": ["material"]},
+            {"required": ["species"]},
+            {"required": ["tensor", "tokenIndex", "cacheShape"]}
+          ]
+        },
+        "style": {
+          "type": "object", "required": ["paletteKey", "colors"],
+          "properties": {
+            "paletteKey": {"type": "string", "minLength": 1},
+            "colors": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"}}
+          }
+        },
+        "geometry": {
+          "type": "object", "required": ["position", "unit"], "additionalProperties": false,
+          "oneOf": [{"required": ["size"]}, {"required": ["screenTop"]}],
+          "properties": {
+            "position": {"$ref": "#/$defs/vector"},
+            "unit": {"const": "drawing units"},
+            "size": {"$ref": "#/$defs/vector", "items": {"exclusiveMinimum": 0}},
+            "screenTop": {
+              "type": "object", "required": ["value", "unit"],
+              "properties": {"value": {"type": "number"}, "unit": {"const": "px"}}
+            }
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["kind", "target"],
+            "properties": {
+              "kind": {"enum": ["hits", "on", "reuses"]},
+              "target": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    }
+  }
+}

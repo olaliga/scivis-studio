@@ -1,0 +1,9 @@
+/anatomy
+node_modules/
+.env*
+*.pem
+*.key
+run.log
+/drafts/
+__pycache__/
+.venv/

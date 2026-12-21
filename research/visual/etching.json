@@ -1,0 +1,27 @@
+{
+  "case": "etching",
+  "revision": "5daeb257c819a46fb37613f7ae0bafc42862618b",
+  "references": [
+    {"file": "plasma-v2/figure.svg", "use": "舊版剖面的主從比例、放大區與引線排布。僅供回顧與結構測試，不作新樣本。"},
+    {"file": "kv/figure.svg", "use": "對照投影片版型，辨別可移除的標題和註釋。此題只用短標籤，不採用右側段落。"}
+  ],
+  "rights": "兩張圖均取自本庫。授權未另訂，只記錄參考位置，未取得許可前不送至外部模型或另行散布。",
+  "knowledge": "plasma/knowledge.md",
+  "readingOrder": [
+    {
+      "claim": "Si 基底連續，遮罩位於兩側頂部，開口通往凹槽底面",
+      "objects": ["base", "left", "right", "cut", "mask-left", "mask-right"],
+      "review": "先看兩側遮罩之間，能否一路看見凹槽底部，基板有沒有被誤畫為兩塊？"
+    },
+    {
+      "claim": "正離子淨方向朝表面，中性 Cl 無正電標記，產物離開表面",
+      "objects": ["Flux", "argon-0", "argon-1", "argon-2", "argon-3", "argon-4", "argon-5", "neutral-0", "exit"],
+      "review": "沿藍色箭頭看落點，橙色 Cl 有無誤標正號，紫色產物是否確實由表面向外？"
+    },
+    {
+      "claim": "放大區對應裸露 Si，示意 Si–Cl 鍵，不指定產物化學式",
+      "objects": ["Adsorbates", "site-0", "Detail", "window"],
+      "review": "放大區的引線能否追到裸露 Si，能否辨認 Si–Cl 位點及示意圖聲明？"
+    }
+  ]
+}

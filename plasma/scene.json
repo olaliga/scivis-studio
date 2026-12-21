@@ -1,0 +1,16 @@
+{
+ "schemaVersion":"0.1.0","sceneId":"plasma","dataClassification":"conceptual","audience":"engineering",
+ "title":"Plasma etching of silicon","tag":"01     /     SEMICONDUCTOR PROCESSING",
+ "palette":{"silicon":"9CB4CD","mask":"283D61","ion":"355DD9","neutral":"008574","product":"C95720"},
+ "objects":[
+ ["substrate","silicon",0,0,0,500,240,68],
+ ["left","silicon",0,0,68,155,240,50],
+ ["right","silicon",345,0,68,155,240,50],
+ ["mask-left","mask",0,0,118,155,240,20],
+ ["mask-right","mask",345,0,118,155,240,20]],
+ "notes":[
+ ["ion","Ion bombardment","The sheath accelerates positive","ions toward the wafer surface."],
+ ["neutral","Surface reaction","Neutral Cl radicals adsorb on","exposed Si and form Si–Cl bonds."],
+ ["product","Material removal","Ion impacts help eject reaction","products from the trench floor."],
+ ["mask","Etched profile","The mask defines the opening.","Directional removal forms a trench."]]
+}

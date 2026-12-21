@@ -1,0 +1,17 @@
+{
+  "svgIDs": 52,
+  "png": [
+    3200,
+    1800
+  ],
+  "pptx": {
+    "sp": 36,
+    "pic": 1,
+    "t": 29,
+    "tailEnd": 1
+  },
+  "geometry": "Passed (static solids)",
+  "mobile": "Chromium 390px",
+  "iPhone": "Not Tested",
+  "PowerPoint": "Not Tested"
+}
